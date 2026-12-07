@@ -91,6 +91,7 @@ export default function IconeMes({ nome }) {
     return (
       <img
         className="icone-mes"
+        data-marca={nome}
         src={marca.src}
         width={marca.largura}
         height={marca.altura}

@@ -42,6 +42,7 @@ na ordem de estudo, então o número exibido nem sempre coincide com o id.
 - Inter (pesos 400–800, com tamanho óptico) em títulos e corpo, com títulos em preto (#111) e peso 800, e IBM Plex Mono nos rótulos; fontes de sistema como reserva.
 - Pinheiro nevado no cabeçalho (`src/assets/decoracao/pinheiro-nevado.webp`, 113 × 156 px com transparência), recortado da ilustração original sem perder ponta, laterais ou tronco.
 - Na tela de semana, "Semana anterior" e "Próxima semana" ficam logo abaixo dos tópicos e seguem a ordem real da trilha, atravessando meses.
+- Tema **Dark Space**: tocar no pinheiro do cabeçalho alterna entre o tema claro (padrão) e o escuro, com céu estrelado (`public/images/space-background.webp`). Só cores e fundo mudam; o layout é idêntico. A escolha fica em `localStorage` (`software-engineer-roadmap:tema`) e é aplicada por um script no `index.html` antes do React, sem piscar. Os tokens do escuro ficam em `:root[data-tema='escuro']` em `src/index.css`.
 - Fundo em aquarela azul (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover` centralizado: preenche a tela inteira em qualquer rolagem. Os cartões são brancos, e o texto que fica direto sobre o fundo usa tons escurecidos com contraste ≥ 4,5:1 até nas manchas mais escuras.
 - Uma máscara tira os flocos da faixa ocupada pelos cabeçalhos, então a neve nunca cruza título, subtítulo ou contagens.
 - Cartões mensais mostram a contagem do mês iniciado na linha do ícone e um ✓ no canto quando o mês é concluído.

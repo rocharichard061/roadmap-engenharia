@@ -68,6 +68,41 @@
   pointer-events: none;
 }
 
+/* Dark Space: o céu estrelado fica numa subcamada da mesma camada fixa e aparece por opacidade. */
+.fundo-inverno::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #050608 url('/images/space-background.webp') center / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+:root[data-tema='escuro'] .fundo-inverno::before {
+  opacity: 1;
+}
+
+/* No escuro, flocos brancos um pouco mais discretos e sem a sombra azul do tema claro. */
+:root[data-tema='escuro'] .neve-camada {
+  opacity: 0.8;
+}
+
+:root[data-tema='escuro'] .floco-ponto {
+  box-shadow: none;
+}
+
+:root[data-tema='escuro'] .floco-cristal {
+  filter: none;
+}
+
+/* A marca da AWS tem texto escuro: no tema escuro ganha uma pequena base clara. */
+/* box-shadow desenha a base sem mudar o tamanho da imagem: o layout fica idêntico ao tema claro. */
+:root[data-tema='escuro'] .icone-mes[data-marca='aws'] {
+  border-radius: 3px;
+  background: #f5f7fa;
+  box-shadow: 0 0 0 4px #f5f7fa;
+}
+
 /* A neve passa por trás do texto dos cabeçalhos: a faixa da tela ocupada por eles
    (até --neve-livre, atualizada na rolagem) fica sem flocos, com transição suave. */
 .neve {
@@ -156,7 +191,6 @@
    (12 px de distância mínima do texto). Ela alinha pelo topo de "ROADMAP" e desce no espaço
    livre à direita do subtítulo, sem aumentar a distância entre as duas linhas do título. */
 .titulo-linha--ramo {
-  --altura-pinheiro: clamp(36px, 11.3vw, 52px);
   display: grid;
   grid-template-columns: auto auto;
   justify-content: space-between;
@@ -165,16 +199,60 @@
 }
 
 /* Pinheiro nevado: árvore inteira (ponta, laterais e tronco), 44 px no celular, até 52 px;
-   em telas estreitas reduz até ~36 px para dar folga ao título. */
+   em telas estreitas reduz até ~36 px para dar folga ao título. O espaçador ocupa a coluna
+   do grid; o botão com a imagem fica sobreposto exatamente a ele. */
+.pinheiro-espaco {
+  display: block;
+  height: var(--altura-pinheiro);
+  max-height: 52px;
+  aspect-ratio: 113 / 156;
+  margin-top: -0.12em;
+  /* a altura extra da árvore não entra na altura da linha */
+  margin-bottom: calc(var(--tamanho-titulo) * 1.2 - var(--altura-pinheiro));
+}
+
+.titulo-bloco {
+  --altura-pinheiro: clamp(36px, 11.3vw, 52px);
+  position: relative;
+}
+
+/* Botão de tema: mesma posição e tamanho do espaçador (topo de "ROADMAP", à direita). */
+.botao-tema {
+  position: absolute;
+  top: calc(var(--tamanho-titulo) * 1.08 - 0.12 * var(--tamanho-titulo));
+  right: 0;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Área de toque de no mínimo 44 × 44 px, sem ocupar espaço no layout. */
+.botao-tema::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(44px, 100%);
+  height: max(44px, 100%);
+  transform: translate(-50%, -50%);
+}
+
+.botao-tema:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 4px;
+}
+
 .pinheiro {
   display: block;
   width: auto;
   height: var(--altura-pinheiro);
   max-height: 52px;
   object-fit: contain;
-  margin-top: -0.12em;
-  /* a altura extra da árvore não entra na altura da linha */
-  margin-bottom: calc(var(--tamanho-titulo) * 1.2 - var(--altura-pinheiro));
 }
 
 .subtitulo {
@@ -305,7 +383,7 @@
   right: 0;
   width: 20px;
   height: 20px;
-  background: linear-gradient(225deg, #ffffff 0%, #ffffff 46%, #c9d9e7 50%, #e3ecf4 62%, #f4f8fb 100%);
+  background: var(--dobra-gradiente);
   border-bottom-left-radius: 4px;
   box-shadow: -1px 1px 2px rgb(23 38 56 / 0.06);
 }
@@ -320,7 +398,7 @@
   height: 22px;
   border-radius: 50%;
   background: var(--pinho);
-  color: #fff;
+  color: var(--check-marcado);
 }
 
 /* ───────────── Mês e semana: cabeçalho ───────────── */
@@ -470,7 +548,7 @@
   margin: 3px 0 0; /* alinha à primeira linha (line-height 24px) */
   border: 1.5px solid var(--caixa);
   border-radius: 5px;
-  background: #fff center / 12px 12px no-repeat;
+  background: var(--superficie) center / 12px 12px no-repeat;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -479,6 +557,10 @@
   border-color: var(--pinho);
   background-color: var(--pinho);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.6 11.5 12.5 4.8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+:root[data-tema='escuro'] .topico-caixa:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5 6.6 11.5 12.5 4.8' fill='none' stroke='%230b1a12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .topico-caixa:focus-visible {
@@ -550,7 +632,7 @@
   padding: 8px 14px;
   border: 1px solid var(--gelo);
   border-radius: 12px;
-  background: rgb(255 255 255 / 0.92);
+  background: var(--superficie-suave);
   color: var(--titulo);
   font-size: 14px;
   font-weight: 600;
@@ -566,7 +648,7 @@
 
 .botao-navegacao:hover {
   border-color: var(--borda-hover);
-  background: #ffffff;
+  background: var(--superficie);
 }
 
 .botao-navegacao:active {
@@ -580,7 +662,7 @@
   padding: 10px 12px;
   border: 1px dashed var(--gelo);
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.85);
+  background: var(--superficie-suave);
   font-size: 13px;
   color: var(--texto-2);
 }

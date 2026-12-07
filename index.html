@@ -13,6 +13,15 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:opsz,wght@14..32,400..800&display=swap"
     />
     <title>Software Engineer Roadmap</title>
+    <script>
+      // Aplica o tema salvo antes do React renderizar, para não piscar o tema errado.
+      try {
+        if (localStorage.getItem('software-engineer-roadmap:tema') === 'escuro') {
+          document.documentElement.dataset.tema = 'escuro'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#050608')
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

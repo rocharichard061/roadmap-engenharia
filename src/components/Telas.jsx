@@ -33,20 +33,47 @@ function AvisoArmazenamento({ disponivel }) {
   )
 }
 
+// O pinheiro do cabeçalho alterna entre o tema claro e o Dark Space.
+// Mesma aparência e tamanho; a área de toque de 44 × 44 px vem de um ::before que não ocupa layout.
+function BotaoTema({ tema, onAlternar }) {
+  const escuro = tema === 'escuro'
+  const aoClicar = (e) => {
+    onAlternar()
+    if (!prefereMenosMovimento()) {
+      gsap.fromTo(e.currentTarget.firstElementChild, { scale: 0.92 }, { scale: 1, duration: 0.2, ease: 'back.out(2)', overwrite: true })
+    }
+  }
+  return (
+    <button
+      type="button"
+      className="botao-tema"
+      aria-pressed={escuro}
+      aria-label={escuro ? 'Ativar tema claro' : 'Ativar tema escuro'}
+      onClick={aoClicar}
+    >
+      <img className="pinheiro" src={pinheiro} alt="" width="113" height="156" decoding="async" />
+    </button>
+  )
+}
+
 // ───────────────────────────── Início ─────────────────────────────
 
-export function TelaInicio({ concluidos, disponivel }) {
+export function TelaInicio({ concluidos, disponivel, tema, onAlternarTema }) {
   const geral = progresso(TOPICOS, concluidos)
   return (
     <div className="tela tela-inicio">
       <header className="cabecalho zona-texto">
-        <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
-          <span className="titulo-linha">Software Engineer</span>{' '}
-          <span className="titulo-linha titulo-linha--ramo">
-            Roadmap
-            <img className="pinheiro" src={pinheiro} alt="" aria-hidden="true" width="113" height="156" decoding="async" />
-          </span>
-        </h1>
+        <div className="titulo-bloco">
+          <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
+            <span className="titulo-linha">Software Engineer</span>{' '}
+            <span className="titulo-linha titulo-linha--ramo">
+              Roadmap
+              {/* reserva a coluna do pinheiro no grid; o botão fica fora do <h1> para não entrar no nome do título */}
+              <span className="pinheiro-espaco" aria-hidden="true" />
+            </span>
+          </h1>
+          <BotaoTema tema={tema} onAlternar={onAlternarTema} />
+        </div>
         <p className="subtitulo">Backend, Cloud e IA</p>
 
         <div className="progresso-geral">

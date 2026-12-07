@@ -5,6 +5,7 @@ import { TelaInicio, TelaMes, TelaSemana } from './components/Telas.jsx'
 import { lerRota } from './lib/rotas.js'
 import { carregarProgresso, salvarProgresso } from './lib/progresso.js'
 import { gsap, DURACAO, prefereMenosMovimento, atualizarScroll } from './lib/movimento.js'
+import { aplicarTema, lerTema } from './lib/tema.js'
 
 const CHAVE_ROLAGEM = 'software-engineer-roadmap:rolagem'
 
@@ -19,6 +20,13 @@ function lerRolagens() {
 export default function App() {
   const [rota, setRota] = useState(() => lerRota())
   const [{ concluidos, disponivel }, setProgresso] = useState(carregarProgresso)
+  const [tema, setTema] = useState(lerTema)
+  // A troca só muda o atributo data-tema (CSS); neve, progresso, rolagem e foco seguem intactos.
+  const alternarTema = useCallback(() => {
+    const proximo = tema === 'escuro' ? 'claro' : 'escuro'
+    aplicarTema(proximo)
+    setTema(proximo)
+  }, [tema])
 
   const rotaAtual = useRef(null)
   const rolagens = useRef(lerRolagens())
@@ -120,7 +128,7 @@ export default function App() {
       </a>
       <main id="conteudo" className="principal" ref={principal}>
         {rota.tela === 'inicio' && (
-          <TelaInicio concluidos={concluidos} disponivel={armazenamentoOk} />
+          <TelaInicio concluidos={concluidos} disponivel={armazenamentoOk} tema={tema} onAlternarTema={alternarTema} />
         )}
         {rota.tela === 'mes' && <TelaMes key={rota.chave} mesNumero={rota.mes} concluidos={concluidos} />}
         {rota.tela === 'semana' && (
