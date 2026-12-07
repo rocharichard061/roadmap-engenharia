@@ -1,7 +1,8 @@
-# Minha trilha
+# Software Engineer Roadmap
 
-Roadmap mobile-first de seis meses (07/12/2026 a 06/06/2027) para engenharia de software Java back-end.
-Abra pela manhã e responda em segundos: onde parei, o que vou construir hoje e como vou saber que aprendi.
+Roadmap de estudos mobile-first de 10 meses: Java back-end, Cloud e AI Engineering.
+Navegação em três níveis — **Início → Mês → Semana** — com 40 semanas e 120 tópicos marcáveis.
+O projeto prático que acompanha a trilha é um sistema de Achados e Perdidos para instituições.
 
 ## Executar
 
@@ -9,40 +10,44 @@ Abra pela manhã e responda em segundos: onde parei, o que vou construir hoje e 
 npm install
 npm run dev      # http://localhost:5173
 npm run lint
-npm run build    # gera dist/ (frontend estático)
+npm run build    # gera dist/ (site estático)
 npm run preview  # serve o build localmente
 ```
 
-Na Vercel, o projeto é detectado como Vite: comando `npm run build`, saída `dist`. As rotas usam hash (`#/topico/<id>`), então não há configuração de rewrites.
+Na Vercel, o projeto é detectado como Vite (build `npm run build`, saída `dist`). As rotas usam hash
+(`#/mes/02/semana/03`), então link direto, atualização e botão voltar funcionam sem rewrites.
 
-## Onde editar os estudos
+## Onde editar o conteúdo
 
-| O quê | Arquivo |
-| --- | --- |
-| Conteúdo de cada mês (blocos, tópicos, desafios, marcos) | `src/data/trilha/mes1.js` … `mes6.js` |
-| Datas, ritmo de horas e períodos do topo | `src/data/calendario.js` |
-| Cores e ícones de cada tecnologia, níveis de autonomia | `src/data/temas.js` |
+Todo o currículo está em [`src/data/roadmap.js`](src/data/roadmap.js): para cada mês, o título, o ícone e as
+quatro semanas, cada uma com título, três tópicos, desafio e critério de aceite.
 
-Cada tópico tem: `id` (estável e único), `titulo`, `tipo` (`essencial`, `opcional` ou `desafio`), `horas` (`[mín, máx]`), `aprender`, `importancia`, `tarefa`, `criterio`, `pista`, `revisao` e, quando fizer sentido, `exemplos` (`[{ rotulo, codigo }]`) ou `tabela` (`{ legenda, colunas, linhas }`).
+Os IDs são derivados da posição (`m02`, `m02-s03`, `m02-s03-t1`). Edite os textos à vontade, mas não reordene
+semanas ou tópicos que você já marcou, porque o progresso salvo usa esses IDs.
 
-- **Adicionar um tópico:** inclua um objeto novo em `topicos` com um `id` inédito. Os contadores se recalculam e o progresso salvo continua valendo.
-- **Não troque `id` existentes:** o progresso no navegador é associado a eles.
-- Opcionais não contam no essencial nem bloqueiam o "Continuar estudo".
+## Progresso
 
-## Como funciona
+- Fica no `localStorage`, chave `software-engineer-roadmap:progresso:v2`, como lista de tópicos concluídos.
+- Semana, mês e trilha são calculados a partir dos tópicos (÷ 3, ÷ 12, ÷ 120); só o percentual exibido é arredondado.
+- IDs desconhecidos são ignorados na leitura.
+- O formato antigo (`minha-trilha:progresso:v1`, roadmap de 6 meses) não tem equivalência confiável com os
+  tópicos atuais: nada é migrado e o registro antigo fica intacto no navegador.
+- Se o navegador bloquear o armazenamento, as marcações funcionam durante a sessão e um aviso discreto explica isso.
 
-- **Progresso** fica no `localStorage` do navegador (`minha-trilha:progresso:v1`): atividades concluídas e último tópico visitado. Sem login.
-- **Continuar estudo** abre o último tópico visitado se ainda estiver pendente; senão, o próximo essencial pendente.
-- **Datas** são tratadas como datas de calendário (sem fuso), então a virada do dia não desloca os marcos.
-- **Animações** usam GSAP + ScrollTrigger com `useGSAP` (cleanup automático) e respeitam `prefers-reduced-motion`.
+## Visual e movimento
+
+- Paleta "caderno de engenharia na neve", Inter + IBM Plex Mono (com fontes de sistema como reserva).
+- Ícones de marca: SVGs do [Devicon](https://devicon.dev/) (MIT) em `src/assets/icones/`, com o `viewBox`
+  recortado ao desenho para alinhar à margem do título. Conceitos (System Design, RAG, agentes) usam ícones lineares próprios.
+- Neve em GSAP: camada decorativa (`aria-hidden`, sem receber toques), queda e deriva em elementos diferentes do
+  parallax de rolagem, pausa com a aba em segundo plano e desliga com `prefers-reduced-motion`.
 
 ## Estrutura
 
 ```
 src/
-  data/        conteúdo e calendário (editável)
-  lib/         seletores puros, datas e configuração do GSAP
-  state/       progresso no localStorage
-  components/  interface (cabeçalho, seletor de mês, índice, trilha, cards, tela de estudo)
-referencias/   mockup de referência
+  data/roadmap.js       currículo (10 meses × 4 semanas × 3 tópicos)
+  lib/                  rotas, progresso (localStorage) e configuração do GSAP
+  components/           telas, neve, ramo, ícones e barra de progresso
+  assets/icones/        SVGs de marca
 ```
