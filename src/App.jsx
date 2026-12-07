@@ -126,7 +126,7 @@ export default function App() {
       >
         Pular para o conteúdo
       </a>
-      <main id="conteudo" className="principal" ref={principal}>
+      <main id="conteudo" className={`principal principal--${rota.tela}`} ref={principal}>
         {rota.tela === 'inicio' && (
           <TelaInicio concluidos={concluidos} disponivel={armazenamentoOk} tema={tema} onAlternarTema={alternarTema} />
         )}

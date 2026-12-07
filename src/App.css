@@ -617,6 +617,12 @@
   margin-top: 16px;
 }
 
+/* Dark Space: na tela da semana, a lista de tópicos e o desafio ficam um pouco menos
+   transparentes para a leitura; o resto do site mantém o fumê de 20%. */
+:root[data-tema='escuro'] .tela-semana .superficie {
+  background: var(--vidro-leitura);
+}
+
 .pratica > section {
   position: relative;
   z-index: 1;
@@ -710,5 +716,67 @@
 
   .voltar {
     margin-top: 24px;
+  }
+}
+
+/* ───────────── Desktop: 14 meses em duas linhas de 7 ───────────── */
+
+/* Só na tela inicial e só em telas largas; mês e semana mantêm a coluna de leitura de 640 px.
+   A partir de 1200 px cada cartão tem largura suficiente para os títulos sem partir palavras
+   (a mais longa é "observabilidade"). Abaixo disso, a lista continua em uma coluna. */
+@media (min-width: 1200px) {
+  .principal--inicio {
+    max-width: calc(1280px + 2 * var(--margem));
+  }
+
+  /* Cabeçalho continua com a largura de leitura, com o pinheiro junto do título. */
+  .principal--inicio .cabecalho > * {
+    max-width: 640px;
+  }
+
+  .principal--inicio .lista-meses {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Cartões da mesma linha com a mesma altura; o ícone fica sempre na base. */
+  .principal--inicio .lista-meses > li {
+    display: flex;
+  }
+
+  .principal--inicio .card-mes {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 14px 22px 14px 14px;
+  }
+
+  .principal--inicio .card-mes-titulo {
+    font-size: 15px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+
+  .principal--inicio .card-mes-rodape {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    margin-top: auto;
+    margin-right: -12px;
+    padding-top: 10px;
+  }
+
+  .principal--inicio .card-mes-contagem {
+    font-size: 12.5px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .principal--inicio .card-mes {
+    padding-right: 26px;
+  }
+
+  .principal--inicio .card-mes-titulo {
+    font-size: 16px;
   }
 }

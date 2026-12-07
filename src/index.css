@@ -67,6 +67,7 @@
   --superficie: rgb(24 28 36 / 0.2);
   --superficie-suave: rgb(24 28 36 / 0.2);
   --vidro-hover: rgb(34 41 53 / 0.26);
+  --vidro-leitura: rgb(24 28 36 / 0.42); /* painéis de leitura da semana: um pouco mais fechados */
   --texto: #f5f7fa;
   --titulo: #f5f7fa;
   --subtitulo: #c9ced6;
