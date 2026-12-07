@@ -1,4 +1,5 @@
 import Ramo from './Ramo.jsx'
+import Fogueira from './Fogueira.jsx'
 import IconeMes from './IconeMes.jsx'
 import BarraProgresso from './BarraProgresso.jsx'
 import { MESES, TOPICOS, obterMes, progresso, topicosDoMes } from '../data/roadmap.js'
@@ -33,17 +34,56 @@ function AvisoArmazenamento({ disponivel }) {
   )
 }
 
+// ───────────────────────────── Tema ─────────────────────────────
+
+const OPCOES_TEMA = [
+  {
+    id: 'gelo',
+    rotulo: 'Gelo',
+    icone: 'M8 1.5v13M2.4 4.8l11.2 6.4M2.4 11.2l11.2-6.4M8 3.6 6.6 2.4M8 3.6l1.4-1.2M8 12.4l-1.4 1.2M8 12.4l1.4 1.2',
+  },
+  {
+    id: 'fogo',
+    rotulo: 'Fogo',
+    icone: 'M8 14.5c-3 0-4.8-2.2-4.2-4.9.5-2.3 2.6-3.3 2.8-6.6 2.2 1.6 3.1 3.6 2.8 5.3 1-.6 1.6-1.7 1.6-3 2 1.6 3.3 3.6 2.8 6-.5 2.1-2.3 3.2-5.8 3.2z',
+  },
+]
+
+function SeletorTema({ tema, onTrocar }) {
+  return (
+    <div className="seletor-tema" role="group" aria-label="Tema visual">
+      {OPCOES_TEMA.map((opcao) => (
+        <button
+          key={opcao.id}
+          type="button"
+          className="seletor-tema-opcao"
+          aria-pressed={tema === opcao.id}
+          onClick={() => onTrocar(opcao.id)}
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+            <path d={opcao.icone} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {opcao.rotulo}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 // ───────────────────────────── Início ─────────────────────────────
 
-export function TelaInicio({ concluidos, disponivel }) {
+export function TelaInicio({ concluidos, disponivel, tema, onTrocarTema }) {
   const geral = progresso(TOPICOS, concluidos)
   return (
     <div className="tela tela-inicio">
       <header className="cabecalho">
-        <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
-          <span className="titulo-linha">Software Engineer</span> <span className="titulo-linha">Roadmap</span>
-        </h1>
-        <Ramo className="ramo" />
+        <SeletorTema tema={tema} onTrocar={onTrocarTema} />
+        <div className="titulo-bloco">
+          <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
+            <span className="titulo-linha">Software Engineer</span> <span className="titulo-linha">Roadmap</span>
+          </h1>
+          {tema === 'fogo' ? <Fogueira className="ramo" /> : <Ramo className="ramo" />}
+        </div>
         <p className="subtitulo">Back-end, Cloud e IA</p>
       </header>
 

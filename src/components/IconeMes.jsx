@@ -4,7 +4,6 @@
 import java from '../assets/icones/java-original.svg'
 import spring from '../assets/icones/spring-original.svg'
 import postgresql from '../assets/icones/postgresql-original.svg'
-import react from '../assets/icones/react-original.svg'
 import docker from '../assets/icones/docker-original.svg'
 import aws from '../assets/icones/amazonwebservices-original-wordmark.svg'
 import python from '../assets/icones/python-original.svg'
@@ -14,7 +13,6 @@ const MARCAS = {
   java: { src: java, largura: 24, altura: 32 },
   spring: { src: spring, largura: 28, altura: 28 },
   postgresql: { src: postgresql, largura: 30, altura: 31 },
-  react: { src: react, largura: 32, altura: 29 },
   docker: { src: docker, largura: 42, altura: 24 },
   aws: { src: aws, largura: 43, altura: 26 },
   python: { src: python, largura: 27, altura: 30 },
@@ -30,13 +28,22 @@ const CONCEITOS = {
       <path d="M16 10v6M8 22v-3a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3" />
     </>
   ),
-  // Folha com lupa: recuperação de informação.
-  busca: (
+  // Árvore binária: estruturas de dados.
+  estruturas: (
     <>
-      <path d="M18 29H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l6 6v6" />
-      <path d="M18 3v6h6M9 11h7M9 15h5M9 19h3" />
-      <circle cx="21.5" cy="22" r="4.5" />
-      <path d="m24.8 25.3 3.7 3.7" />
+      <circle cx="16" cy="5.5" r="3" />
+      <circle cx="8" cy="16" r="3" />
+      <circle cx="24" cy="16" r="3" />
+      <circle cx="4.5" cy="26.5" r="2.5" />
+      <circle cx="13" cy="26.5" r="2.5" />
+      <path d="M14 8 9.8 13.6M18 8l4.2 5.6M6.8 18.7 5.4 24.1M9.3 18.7l2.5 5.4" />
+    </>
+  ),
+  // Escudo com marca de verificação: segurança.
+  escudo: (
+    <>
+      <path d="M16 3.5 26 7.5v7.5c0 6.2-4.2 10.6-10 13-5.8-2.4-10-6.8-10-13V7.5z" />
+      <path d="m11.5 15.8 3.2 3.2 6-6.3" />
     </>
   ),
   // Entrada → duas ferramentas → saída.

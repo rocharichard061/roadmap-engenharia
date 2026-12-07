@@ -1,472 +1,310 @@
-// Currículo do Software Engineer Roadmap: 10 meses × 4 semanas × 3 tópicos.
+// Currículo do Software Engineer Roadmap: 10 meses × 4 semanas × 3 tópicos de estudo.
 //
 // Os IDs são estáveis e derivados da posição: mês "m01", semana "m01-s02",
 // tópico "m01-s02-t3". O progresso salvo no navegador usa esses IDs, então
 // edite os textos à vontade, mas não reordene semanas nem tópicos já marcados.
 
+const semana = (titulo, topicos, desafio, criterio) => ({ titulo, topicos, desafio, criterio })
+
 const MESES_BRUTOS = [
   {
-    titulo: 'Java e estruturas de dados',
+    titulo: 'Java e Orientação a Objetos',
     icone: 'java',
     semanas: [
-      {
-        titulo: 'Item e Solicitação com regras próprias',
-        topicos: [
-          'Criar a classe Item com estado privado e um construtor que recusa código em branco.',
-          'Implementar Solicitação com as transições pendente → aprovada → concluída.',
-          'Lançar uma exceção com mensagem clara quando uma transição inválida for chamada.',
-        ],
-        desafio:
-          'Um item já devolvido recebe uma nova solicitação de retirada. Faça o próprio domínio recusar a operação, sem depender de quem chama.',
-        criterio:
-          'Um teste mostra a recusa com mensagem clara, e nenhum código externo consegue alterar o estado sem passar pelos métodos do domínio.',
-      },
-      {
-        titulo: 'Catálogo com List, Set e Map',
-        topicos: [
-          'Listar os itens na ordem de cadastro usando List.',
-          'Impedir códigos duplicados com Set e equals/hashCode baseados no código.',
-          'Consultar um item pelo identificador com Map, sem percorrer a lista.',
-        ],
-        desafio: 'Cadastre 10 mil itens, sendo 50 com códigos repetidos, e localize o item "ITEM-9999".',
-        criterio: 'O catálogo guarda 9.950 itens, recusa as 50 duplicatas e a busca por código não percorre a lista.',
-      },
-      {
-        titulo: 'Fila de atendimento e custo das operações',
-        topicos: [
-          'Representar a fila do balcão com ArrayDeque, atendendo pela ordem de chegada.',
-          'Desfazer a última ação da atendente usando uma pilha.',
-          'Anotar o Big O de inserir, remover e buscar em cada estrutura usada.',
-        ],
-        desafio: 'Compare o tempo de remover o primeiro elemento de um ArrayList e de um ArrayDeque com 100 mil pessoas na fila.',
-        criterio: 'Uma tabela registra o tempo medido de cada estrutura, e a explicação bate com o Big O anotado.',
-      },
-      {
-        titulo: 'Build com Maven e testes com JUnit',
-        topicos: [
-          'Executar mvn test pelo terminal em um projeto Maven criado do zero.',
-          'Escrever testes JUnit para uma regra válida, uma inválida e um caso de borda.',
-          'Ler a stack trace de um teste falhando e apontar a linha do seu código.',
-        ],
-        desafio: 'Itens guardados há 90 dias ou mais vão para doação. Teste os dias 89, 90 e 91.',
-        criterio: 'mvn test passa e, ao trocar ">=" por ">" na regra, exatamente o teste do dia 90 falha.',
-      },
+      semana(
+        'Fundamentos da linguagem',
+        ['JDK, JVM e compilação', 'Tipos, variáveis e operadores', 'Condicionais, laços e métodos'],
+        'Escreva um programa de terminal que leia as notas de um aluno, calcule a média e informe aprovado, recuperação ou reprovado.',
+        'O programa compila e roda com javac e java, e trata corretamente as notas-limite 5,0 e 7,0.',
+      ),
+      semana(
+        'Classes e encapsulamento',
+        ['Classes, objetos e construtores', 'Encapsulamento e modificadores de acesso', 'this, static, final e sobrecarga de métodos'],
+        'Modele uma ContaBancaria com saldo privado, depósito e saque que recusa valores negativos ou acima do saldo.',
+        'Nenhum código externo altera o saldo diretamente, e saques inválidos lançam exceção com mensagem clara.',
+      ),
+      semana(
+        'Herança e polimorfismo',
+        ['Herança e super', 'Sobrescrita e polimorfismo', 'Classes abstratas'],
+        'Crie a classe abstrata Forma com o método area() e as subclasses Círculo, Retângulo e Triângulo.',
+        'Uma lista de Forma calcula a área total sem nenhum if ou instanceof.',
+      ),
+      semana(
+        'Interfaces e boas práticas de POO',
+        ['Interfaces e métodos default', 'Composição versus herança', 'equals, hashCode, toString e princípios SOLID'],
+        'Defina a interface Notificador com implementações por e-mail e SMS e um serviço que recebe o notificador pelo construtor.',
+        'Trocar o tipo de notificação não exige alterar o serviço, e dois objetos iguais são equals e têm o mesmo hashCode.',
+      ),
+    ],
+  },
+  {
+    titulo: 'Java moderno e estruturas de dados',
+    icone: 'estruturas',
+    semanas: [
+      semana(
+        'Exceções e generics',
+        ['Exceções checked e unchecked, try-with-resources', 'Exceções personalizadas e boas práticas', 'Generics e wildcards'],
+        'Crie uma classe genérica Resultado<T> que representa sucesso ou erro e uma exceção própria para saldo insuficiente.',
+        'O compilador impede tipos errados em Resultado<T>, e um arquivo lido com try-with-resources é sempre fechado, mesmo com erro.',
+      ),
+      semana(
+        'Collections',
+        ['List, ArrayList e LinkedList', 'Set, HashSet e TreeSet', 'Map, HashMap e TreeMap'],
+        'Conte a frequência de cada palavra de um texto e liste as palavras únicas em ordem alfabética.',
+        'A contagem usa Map, as palavras únicas usam TreeSet, e você justifica a escolha de cada coleção.',
+      ),
+      semana(
+        'Estruturas de dados e Big O',
+        ['Pilhas, filas e Deque', 'Árvores e tabelas hash', 'Notação Big O, busca e ordenação'],
+        'Implemente uma pilha que valida parênteses balanceados e compare busca linear com busca binária.',
+        'A validação acerta casos como (), ([]) e (], e uma tabela mostra o tempo das duas buscas com 1 milhão de números.',
+      ),
+      semana(
+        'Programação funcional',
+        ['Lambdas e interfaces funcionais', 'Streams API', 'Optional e records'],
+        'A partir de uma lista de funcionários, agrupe por departamento e calcule a média salarial com Streams.',
+        'A solução não usa laços explícitos, devolve Optional quando o departamento não existe e usa um record para o resultado.',
+      ),
     ],
   },
   {
     titulo: 'Spring e APIs REST',
     icone: 'spring',
     semanas: [
-      {
-        titulo: 'Spring Boot e injeção de dependência',
-        topicos: [
-          'Gerar o projeto no Spring Initializr e subir a aplicação com ./mvnw spring-boot:run.',
-          'Injetar o repositório no serviço pelo construtor, sem usar new dentro da classe.',
-          'Trocar a implementação do repositório por profile, sem alterar o serviço.',
-        ],
-        desafio: 'Dois beans implementam RepositorioDeItens e a aplicação não sobe. Leia o erro e resolva de duas formas.',
-        criterio: 'Você registra a mensagem do erro, a causa e as duas correções (@Primary e @Qualifier) funcionando.',
-      },
-      {
-        titulo: 'Endpoints para cadastrar e consultar itens',
-        topicos: [
-          'Criar POST /itens que recebe um DTO e devolve 201 com o cabeçalho Location.',
-          'Criar GET /itens/{id} que devolve o item ou 404.',
-          'Separar o DTO de resposta da entidade, sem expor campos internos.',
-        ],
-        desafio: 'Cadastre um item por curl e consulte-o pelo endereço devolvido no Location.',
-        criterio: 'As duas chamadas funcionam por curl, e a resposta não contém campos internos da entidade.',
-      },
-      {
-        titulo: 'Validação e erros previsíveis',
-        topicos: [
-          'Validar os campos obrigatórios do cadastro com Bean Validation.',
-          'Responder 400 com a lista de campos inválidos no formato ProblemDetail.',
-          'Responder 409 quando alguém tentar devolver um item já devolvido.',
-        ],
-        desafio: 'Envie um cadastro sem descrição e uma devolução duplicada. Cada erro deve dizer o que corrigir.',
-        criterio: 'Os dois casos devolvem o status correto, uma mensagem específica e nenhuma stack trace.',
-      },
-      {
-        titulo: 'Catálogo navegável e documentado',
-        topicos: [
-          'Filtrar GET /itens por categoria e status com parâmetros de consulta.',
-          'Paginar a listagem com page e size, mantendo uma ordenação estável.',
-          'Gerar a documentação OpenAPI com springdoc e revisar os exemplos de erro.',
-        ],
-        desafio: 'Um aplicativo precisa listar só os itens encontrados da categoria "eletrônicos", 20 por página.',
-        criterio: 'A chamada funciona, e o Swagger UI mostra os parâmetros e as respostas 200 e 400 documentados.',
-      },
+      semana(
+        'Ferramentas do dia a dia',
+        ['Git e GitHub: commits, branches e pull requests', 'Maven: dependências e ciclo de build', 'JUnit 5 e testes unitários'],
+        'Crie um projeto Maven no GitHub com uma classe utilitária e testes JUnit, entregue por pull request.',
+        'mvn test passa, o histórico tem commits com mensagens claras e o PR foi mesclado a partir de uma branch.',
+      ),
+      semana(
+        'Spring Boot e injeção de dependência',
+        ['IoC e injeção de dependência', 'Beans, estereótipos e @Configuration', 'Starters, autoconfiguração, properties e profiles'],
+        'Crie uma aplicação Spring Boot com um serviço que depende de uma interface com duas implementações, escolhidas por profile.',
+        'A aplicação sobe nos dois profiles, e cada um usa a implementação esperada sem alterar o código do serviço.',
+      ),
+      semana(
+        'APIs REST',
+        ['HTTP: métodos, status e cabeçalhos', 'Controllers, @PathVariable, @RequestParam e @RequestBody', 'DTOs e serialização JSON'],
+        'Construa uma API de tarefas com endpoints para criar, listar, buscar, atualizar e remover.',
+        'Cada endpoint devolve o status HTTP correto (200, 201, 204 e 404), conferido com curl ou Postman.',
+      ),
+      semana(
+        'Validação, erros e documentação',
+        ['Bean Validation', '@ControllerAdvice e ProblemDetail', 'OpenAPI e Swagger'],
+        'Adicione validação à API de tarefas e um tratamento global de erros.',
+        'Requisições inválidas recebem 400 com os campos problemáticos, e o Swagger UI documenta todos os endpoints.',
+      ),
     ],
   },
   {
-    titulo: 'PostgreSQL e JPA',
+    titulo: 'Banco de dados, SQL e JPA',
     icone: 'postgresql',
     semanas: [
-      {
-        titulo: 'Esquema relacional com Flyway',
-        topicos: [
-          'Criar as tabelas instituicao, item e solicitacao com chaves primárias e estrangeiras.',
-          'Garantir com UNIQUE e CHECK que o código é único por instituição e o status é válido.',
-          'Versionar o esquema em migrations do Flyway e recriar o banco do zero.',
-        ],
-        desafio: 'Tente inserir um item com instituição inexistente, outro com código repetido e outro com status inventado.',
-        criterio: 'O banco recusa as três inserções, e cada erro aponta a restrição correspondente.',
-      },
-      {
-        titulo: 'Perguntas do domínio em SQL',
-        topicos: [
-          'Listar itens com o nome da instituição usando JOIN.',
-          'Contar itens por instituição e status com GROUP BY.',
-          'Encontrar instituições sem nenhum item com subconsulta ou LEFT JOIN.',
-        ],
-        desafio: 'A coordenação quer saber quais instituições têm mais de 5 itens aguardando devolução.',
-        criterio: 'A consulta devolve exatamente o resultado que você previu no papel antes de executar.',
-      },
-      {
-        titulo: 'JPA, Hibernate e consultas N+1',
-        topicos: [
-          'Mapear Item com @ManyToOne para Instituição e conferir as chaves estrangeiras geradas.',
-          'Ativar o log de SQL e ler as consultas que o Hibernate executa.',
-          'Corrigir um N+1 na listagem com JOIN FETCH ou @EntityGraph.',
-        ],
-        desafio: 'A listagem de 50 itens com o nome da instituição está lenta. Descubra quantas consultas ela dispara.',
-        criterio: 'O log mostra 51 consultas antes da correção e 1 depois.',
-      },
-      {
-        titulo: 'Transações, índices e concorrência',
-        topicos: [
-          'Envolver a confirmação de devolução em @Transactional e provar o rollback em caso de falha.',
-          'Impedir duas devoluções do mesmo item com atualização condicional ou @Version.',
-          'Comparar o EXPLAIN ANALYZE de uma busca antes e depois de criar um índice.',
-        ],
-        desafio: 'Duas atendentes confirmam a devolução do mesmo item no mesmo segundo.',
-        criterio: 'Um teste com duas threads registra exatamente uma devolução confirmada e um conflito.',
-      },
+      semana(
+        'Modelagem relacional',
+        ['Entidades, relacionamentos e normalização', 'Chaves e constraints', 'DDL e migrations com Flyway'],
+        'Modele o banco de uma biblioteca com livros, autores, leitores e empréstimos.',
+        'O modelo está normalizado até a 3FN, e as migrations do Flyway recriam o esquema do zero.',
+      ),
+      semana(
+        'SQL',
+        ['SELECT, filtros, ordenação e paginação', 'JOINs', 'GROUP BY, agregações e subconsultas'],
+        'Escreva consultas para os livros mais emprestados, os leitores com empréstimos atrasados e os autores sem livros.',
+        'Cada consulta devolve exatamente o resultado que você previu no papel antes de executar.',
+      ),
+      semana(
+        'JPA e Hibernate',
+        ['Entidades e mapeamentos', 'Relacionamentos e carregamento lazy/eager', 'Spring Data JPA, consultas derivadas e JPQL'],
+        'Mapeie o modelo da biblioteca com JPA e exponha as consultas com Spring Data.',
+        'As relações geram as chaves estrangeiras esperadas, e o log de SQL mostra as consultas executadas.',
+      ),
+      semana(
+        'Transações e desempenho',
+        ['ACID e @Transactional', 'Índices e EXPLAIN', 'Problema N+1 e locks otimista e pessimista'],
+        'Simule dois empréstimos simultâneos do último exemplar de um livro e meça uma consulta lenta antes e depois de um índice.',
+        'Apenas um empréstimo é confirmado, e o EXPLAIN mostra a troca de Seq Scan por Index Scan.',
+      ),
     ],
   },
   {
-    titulo: 'Segurança e React',
-    icone: 'react',
+    titulo: 'Spring Security e testes',
+    icone: 'escudo',
     semanas: [
-      {
-        titulo: 'Login, sessão e BCrypt',
-        topicos: [
-          'Configurar a SecurityFilterChain com login e logout.',
-          'Armazenar senhas com BCryptPasswordEncoder e conferir o hash no banco.',
-          'Explicar o ciclo da sessão observando o cookie JSESSIONID no navegador.',
-        ],
-        desafio: 'Um usuário faz login, fecha a aba e volta. Descubra o que mantém e o que encerra a sessão.',
-        criterio: 'Você demonstra login, acesso protegido e logout, e a senha no banco começa com $2a$ ou $2b$.',
-      },
-      {
-        titulo: 'Autorização por instituição',
-        topicos: [
-          'Definir os papéis ADMIN e ATENDENTE e restringir rotas por papel.',
-          'Validar no serviço que o item pertence à instituição do usuário logado.',
-          'Responder 401 para anônimo e 403 para quem não tem permissão.',
-        ],
-        desafio: 'Uma atendente da instituição B conhece o ID de um item da instituição A e tenta alterá-lo.',
-        criterio: 'A tentativa recebe 403, e o item permanece igual no banco.',
-      },
-      {
-        titulo: 'Testes de integração com MockMvc e Testcontainers',
-        topicos: [
-          'Testar o contrato HTTP de cadastro e consulta com MockMvc.',
-          'Rodar os testes contra um PostgreSQL real com Testcontainers.',
-          'Cobrir os três perfis de acesso: anônimo, mesma instituição e outra instituição.',
-        ],
-        desafio: 'Monte uma matriz de permissões para cadastrar, alterar e devolver itens.',
-        criterio: './mvnw verify passa sem banco instalado na máquina, e cada célula da matriz tem um teste.',
-      },
-      {
-        titulo: 'React e TypeScript essenciais',
-        topicos: [
-          'Criar a tela de login em React com TypeScript, tipando a resposta da API.',
-          'Listar itens tratando os estados de carregamento, lista vazia e erro.',
-          'Redirecionar para o login quando a API responder 401.',
-        ],
-        desafio: 'Derrube a API enquanto a lista de itens carrega e observe o que a tela mostra.',
-        criterio: 'Cada estado tem uma mensagem própria, e a tela nunca fica em branco.',
-      },
+      semana(
+        'Fundamentos de segurança',
+        ['Autenticação versus autorização', 'Hash de senhas com BCrypt', 'OWASP Top 10'],
+        'Analise uma API de exemplo e identifique três riscos do OWASP Top 10.',
+        'Você descreve cada risco, como explorá-lo e como corrigi-lo, e explica por que BCrypt é melhor que SHA-256 para senhas.',
+      ),
+      semana(
+        'Spring Security',
+        ['Arquitetura e cadeia de filtros', 'SecurityFilterChain e UserDetailsService', 'Sessão, CSRF e CORS'],
+        'Proteja a API de tarefas com login por usuário e senha armazenados no banco.',
+        'Rotas protegidas recusam acesso anônimo, e você desenha a ordem dos filtros pelos quais a requisição passa.',
+      ),
+      semana(
+        'JWT e OAuth2',
+        ['Estrutura, assinatura e expiração do JWT', 'Autenticação stateless com JWT', 'OAuth2, OpenID Connect e Resource Server'],
+        'Implemente um login que devolve um JWT e proteja os endpoints de forma stateless.',
+        'Tokens expirados ou adulterados recebem 401, e você explica quando preferir sessão a JWT.',
+      ),
+      semana(
+        'Autorização e testes',
+        ['Papéis, authorities e @PreAuthorize', 'Mockito e testes unitários', 'MockMvc e Testcontainers'],
+        'Crie os papéis USER e ADMIN e restrinja a remoção de tarefas a administradores.',
+        'Testes com MockMvc cobrem anônimo (401), USER (403) e ADMIN (204), rodando contra um banco real com Testcontainers.',
+      ),
     ],
   },
   {
-    titulo: 'Docker e CI/CD',
+    titulo: 'Docker, CI/CD e observabilidade',
     icone: 'docker',
     semanas: [
-      {
-        titulo: 'Aplicação e banco no Compose',
-        topicos: [
-          'Escrever um Dockerfile multi-stage que gera uma imagem só com o JRE.',
-          'Subir a API e o PostgreSQL com docker compose e um volume nomeado.',
-          'Fazer a API esperar o healthcheck do banco antes de iniciar.',
-        ],
-        desafio: 'Apague containers e imagens locais e suba tudo seguindo apenas o README.',
-        criterio: 'Do zero até GET /itens responder em menos de 10 minutos, com os dados mantidos após reiniciar.',
-      },
-      {
-        titulo: 'Integração contínua em pull requests',
-        topicos: [
-          'Criar um workflow do GitHub Actions que roda ./mvnw verify em cada pull request.',
-          'Ativar o cache do Maven e comparar o tempo com e sem cache.',
-          'Proteger a branch main exigindo o check verde para mesclar.',
-        ],
-        desafio: 'Abra um pull request com um teste quebrado de propósito.',
-        criterio: 'O PR fica vermelho, o merge fica bloqueado e o log aponta o teste que falhou.',
-      },
-      {
-        titulo: 'Primeiro deploy',
-        topicos: [
-          'Configurar variáveis de ambiente e segredos fora do código.',
-          'Executar as migrations do Flyway automaticamente na subida.',
-          'Expor /actuator/health e usá-lo como verificação de saúde do serviço.',
-        ],
-        desafio: 'Publique a API em uma plataforma de sua escolha, com banco gerenciado.',
-        criterio: 'A URL pública responde ao health check e ao fluxo de cadastro e consulta.',
-      },
-      {
-        titulo: 'Entrega demonstrável',
-        topicos: [
-          'Escrever um README com propósito, como executar e como testar.',
-          'Gravar uma demonstração de até 3 minutos do fluxo de devolução.',
-          'Documentar uma decisão técnica com contexto, alternativas e consequência.',
-        ],
-        desafio: 'Peça a alguém que nunca viu o projeto para executá-lo apenas com o README.',
-        criterio: 'A pessoa executa o fluxo sem sua ajuda, e você corrige cada ponto em que ela travou.',
-      },
+      semana(
+        'Docker',
+        ['Imagens, containers, volumes e redes', 'Dockerfile e multi-stage', 'Docker Compose'],
+        'Containerize a API de tarefas com um Dockerfile multi-stage e suba a API e o PostgreSQL com Compose.',
+        'docker compose up sobe tudo do zero, e os dados continuam lá depois de reiniciar os containers.',
+      ),
+      semana(
+        'Integração contínua',
+        ['Conceitos de CI/CD', 'GitHub Actions: workflows, jobs e cache', 'Estratégias de branch e versionamento semântico'],
+        'Crie um workflow do GitHub Actions que compila e testa a API em cada pull request.',
+        'Um PR com teste quebrado fica vermelho e não pode ser mesclado.',
+      ),
+      semana(
+        'Deploy',
+        ['Variáveis de ambiente e segredos', 'Health checks com Actuator', 'Rolling e blue-green deploy, rollback'],
+        'Publique a API em uma plataforma de nuvem com banco gerenciado e segredos fora do código.',
+        'A URL pública responde ao health check, e você consegue voltar para a versão anterior.',
+      ),
+      semana(
+        'Observabilidade',
+        ['Logs estruturados', 'Métricas com Micrometer e Prometheus', 'Tracing distribuído com OpenTelemetry'],
+        'Adicione logs estruturados, métricas e tracing a uma requisição da API.',
+        'Você encontra uma requisição lenta pelos logs e vê a duração dela nas métricas e no trace.',
+      ),
     ],
   },
   {
     titulo: 'System Design',
     icone: 'arquitetura',
     semanas: [
-      {
-        titulo: 'Requisitos, arquitetura e gargalos',
-        topicos: [
-          'Listar requisitos funcionais e não funcionais do sistema de achados e perdidos.',
-          'Desenhar o diagrama de componentes com API, banco, armazenamento e fila.',
-          'Estimar requisições por segundo e volume de dados para 200 instituições.',
-        ],
-        desafio: 'Na semana de provas, as consultas de itens triplicam. Qual componente cede primeiro?',
-        criterio: 'O documento aponta o gargalo provável com a conta que o justifica.',
-      },
-      {
-        titulo: 'Medir antes de otimizar',
-        topicos: [
-          'Medir o tempo da listagem com 100 mil itens usando uma ferramenta de carga.',
-          'Comparar o resultado com índice, paginação por cursor e cache.',
-          'Registrar o ganho e o custo de cada melhoria em uma tabela.',
-        ],
-        desafio: 'A busca por categoria leva 2 segundos. Escolha uma melhoria e justifique por que não as outras.',
-        criterio: 'A tabela mostra tempos medidos antes e depois, e a escolha cita o trade-off aceito.',
-      },
-      {
-        titulo: 'Notificações assíncronas',
-        topicos: [
-          'Publicar um evento quando um item for marcado como encontrado.',
-          'Consumir o evento com retentativas e uma fila para mensagens com falha.',
-          'Tornar o consumidor idempotente com um identificador de evento.',
-        ],
-        desafio: 'O serviço de e-mail fica fora do ar por 10 minutos durante as notificações.',
-        criterio: 'Nenhuma notificação se perde, e nenhuma pessoa recebe o mesmo aviso duas vezes.',
-      },
-      {
-        titulo: 'Falhas simuladas e decisões',
-        topicos: [
-          'Simular uma mensagem duplicada e registrar o comportamento do consumidor.',
-          'Derrubar o banco e observar o que a API responde e registra em log.',
-          'Escrever um relato de falha com sintoma, causa, impacto e correção.',
-        ],
-        desafio: 'Escolha uma das falhas, provoque-a e explique o que o usuário viu.',
-        criterio: 'O relato tem linha do tempo, sinais observados e uma ação preventiva implementada.',
-      },
+      semana(
+        'Fundamentos',
+        ['Requisitos funcionais e não funcionais', 'Estimativa de capacidade', 'Teorema CAP e modelos de consistência'],
+        'Faça o design de um encurtador de URLs: requisitos, estimativas e componentes.',
+        'O documento estima requisições por segundo e armazenamento, e justifica um trade-off de consistência.',
+      ),
+      semana(
+        'Escalabilidade',
+        ['Escala vertical e horizontal, load balancer', 'Cache com Redis e suas estratégias', 'Replicação, particionamento e sharding'],
+        'Projete como o encurtador suporta 100 vezes mais leituras.',
+        'O desenho define onde entram cache, réplicas e balanceador, e estima a taxa de acerto do cache.',
+      ),
+      semana(
+        'Mensageria',
+        ['Filas e pub/sub com RabbitMQ e Kafka', 'Retentativas e idempotência', 'Padrão Outbox e sagas'],
+        'Projete o envio assíncrono de e-mails de confirmação de cadastro.',
+        'O desenho garante que nenhum e-mail se perde e que nenhum usuário recebe a mesma mensagem duas vezes.',
+      ),
+      semana(
+        'Arquitetura de software',
+        ['Monólito modular versus microsserviços', 'Arquitetura em camadas, hexagonal e clean', 'API Gateway, rate limiting e circuit breaker'],
+        'Reorganize a API de tarefas em arquitetura hexagonal e compare com a versão em camadas.',
+        'O domínio não depende de Spring nem do banco, e você lista vantagens e custos de cada abordagem.',
+      ),
     ],
   },
   {
     titulo: 'Cloud na AWS',
     icone: 'aws',
     semanas: [
-      {
-        titulo: 'Regiões, rede, IAM e custos',
-        topicos: [
-          'Escolher uma região e justificar a escolha pela latência e pelo preço.',
-          'Criar um usuário IAM com permissões mínimas e ativar MFA na conta.',
-          'Estimar o custo mensal na AWS Pricing Calculator e criar um alerta de orçamento.',
-        ],
-        desafio: 'Desenhe a rede com sub-redes públicas e privadas para a API e o banco.',
-        criterio: 'O banco fica em sub-rede privada, e o alerta de orçamento está ativo antes de criar recursos.',
-      },
-      {
-        titulo: 'Fotos dos itens no S3',
-        topicos: [
-          'Criar um bucket privado com o bloqueio de acesso público ativado.',
-          'Gerar URLs pré-assinadas para enviar e ler fotos dos itens.',
-          'Validar tipo e tamanho do arquivo antes de gerar a URL de envio.',
-        ],
-        desafio: 'O link de uma foto vaza em um grupo de mensagens.',
-        criterio: 'O link expira no prazo definido, e o bucket continua sem acesso público.',
-      },
-      {
-        titulo: 'Aplicação e banco gerenciado',
-        topicos: [
-          'Conectar a API a um RDS PostgreSQL usando grupos de segurança restritos.',
-          'Configurar backup automático e definir o período de retenção.',
-          'Restaurar um snapshot em uma nova instância e conferir os dados.',
-        ],
-        desafio: 'No ambiente de estudo, apague por engano a tabela de solicitações.',
-        criterio: 'Você restaura os dados a partir do backup e registra quanto tempo a recuperação levou.',
-      },
-      {
-        titulo: 'Operação com CloudWatch e desmontagem',
-        topicos: [
-          'Consultar os logs da aplicação no CloudWatch Logs filtrando por erro.',
-          'Criar um alarme de métrica para taxa de erros ou uso de CPU.',
-          'Remover todos os recursos seguindo um checklist e conferir a cobrança no dia seguinte.',
-        ],
-        desafio: 'A API passa a responder 500 depois de uma mudança de configuração.',
-        criterio: 'Você encontra a causa pelos logs, corrige e encerra o ambiente sem recursos cobrados.',
-      },
+      semana(
+        'Fundamentos',
+        ['Regiões, zonas e responsabilidade compartilhada', 'IAM', 'VPC, sub-redes e security groups'],
+        'Configure uma conta de estudos segura e desenhe uma VPC com sub-redes públicas e privadas.',
+        'A conta tem MFA, um usuário IAM com permissões mínimas e alerta de orçamento ativo.',
+      ),
+      semana(
+        'Computação e armazenamento',
+        ['EC2', 'S3: buckets, políticas e URLs pré-assinadas', 'ECS/Fargate e Lambda'],
+        'Hospede um site estático no S3 e execute uma função Lambda acionada pelo envio de um arquivo.',
+        'O bucket não fica público, e a Lambda registra cada arquivo enviado no CloudWatch.',
+      ),
+      semana(
+        'Serviços gerenciados',
+        ['RDS e backups', 'SQS e SNS', 'Noções de DynamoDB'],
+        'Conecte uma aplicação a um RDS e desacople um processamento com SQS.',
+        'Você restaura um snapshot do RDS, e mensagens com falha vão para uma fila de mensagens mortas.',
+      ),
+      semana(
+        'Operação e custos',
+        ['CloudWatch: logs, métricas e alarmes', 'Infraestrutura como código com Terraform', 'Custos, Budgets e Well-Architected'],
+        'Descreva com Terraform um bucket S3 e uma fila SQS e crie um alarme no CloudWatch.',
+        'terraform apply cria os recursos, terraform destroy remove tudo, e você estima o custo mensal.',
+      ),
     ],
   },
   {
-    titulo: 'Python e IA aplicada',
+    titulo: 'Python, IA e busca semântica',
     icone: 'python',
     semanas: [
-      {
-        titulo: 'Python para quem vem de Java',
-        topicos: [
-          'Criar um ambiente virtual e instalar dependências com versões fixas.',
-          'Modelar um relato de perda com Pydantic e validar os campos obrigatórios.',
-          'Escrever testes com pytest para a validação do relato.',
-        ],
-        desafio: 'Reescreva em Python a validação do cadastro de itens que você fez em Java.',
-        criterio: 'Os mesmos casos válidos e inválidos passam nos testes das duas linguagens.',
-      },
-      {
-        titulo: 'Classificador de descrições de itens',
-        topicos: [
-          'Separar 200 descrições rotuladas em conjuntos de treino e teste.',
-          'Treinar um classificador de categoria com TF-IDF e regressão logística.',
-          'Medir acurácia e matriz de confusão no conjunto de teste.',
-        ],
-        desafio: 'Descrições de "carregador" estão sendo classificadas como "fone".',
-        criterio: 'A matriz de confusão mostra o erro, e você testa uma mudança que reduz essa confusão.',
-      },
-      {
-        titulo: 'Saídas estruturadas com LLM',
-        topicos: [
-          'Contar os tokens de um relato e estimar o custo de cada chamada.',
-          'Extrair categoria, cor e local de um relato em JSON validado por esquema.',
-          'Tratar respostas inválidas com nova tentativa e um limite de tentativas.',
-        ],
-        desafio: '"Perdi um negócio azul tipo garrafa perto da cantina ontem."',
-        criterio: 'A saída passa na validação do esquema, e campos incertos aparecem como nulos, não inventados.',
-      },
-      {
-        titulo: 'Regras, classificador ou LLM?',
-        topicos: [
-          'Montar um conjunto de 50 relatos com a resposta esperada.',
-          'Rodar regras, classificador e LLM sobre os mesmos relatos.',
-          'Comparar acerto, latência e custo das três abordagens em uma tabela.',
-        ],
-        desafio: 'Decida qual abordagem usar no cadastro do balcão, onde há fila de atendimento.',
-        criterio: 'A tabela tem os três números de cada abordagem, e a decisão cita o trade-off escolhido.',
-      },
+      semana(
+        'Python essencial',
+        ['Sintaxe, tipos e estruturas de dados', 'Ambientes virtuais e pacotes', 'Type hints, Pydantic e pytest'],
+        'Reescreva em Python um exercício de Java do mês 02, com tipos, Pydantic e testes.',
+        'O código passa no pytest e na verificação de tipos do mypy.',
+      ),
+      semana(
+        'Machine learning',
+        ['Treino, validação, teste e overfitting', 'Classificação e regressão com scikit-learn', 'Métricas: acurácia, precisão, recall e F1'],
+        'Treine um classificador de spam com scikit-learn usando um conjunto de dados público.',
+        'Você reporta precisão, recall e F1 no conjunto de teste e explica qual métrica importa mais nesse caso.',
+      ),
+      semana(
+        'LLMs e APIs',
+        ['Tokens, contexto e temperatura', 'Engenharia de prompt', 'Saídas estruturadas e tool calling'],
+        'Use uma API de LLM para extrair nome, data e valor de textos livres.',
+        'A saída é validada por um esquema Pydantic, e respostas inválidas recebem um número limitado de novas tentativas.',
+      ),
+      semana(
+        'Busca semântica',
+        ['Embeddings e similaridade', 'Bancos vetoriais com pgvector', 'Busca híbrida'],
+        'Indexe 100 documentos com embeddings no pgvector e compare busca textual, vetorial e híbrida.',
+        'Para dez perguntas, você registra em quantas o documento certo aparece entre os cinco primeiros em cada abordagem.',
+      ),
     ],
   },
   {
-    titulo: 'Busca semântica e RAG',
-    icone: 'busca',
-    semanas: [
-      {
-        titulo: 'Descrições próximas com embeddings',
-        topicos: [
-          'Gerar embeddings para 100 descrições de itens do catálogo.',
-          'Calcular a similaridade de cosseno entre um relato e as descrições.',
-          'Listar os cinco itens mais próximos de um relato escrito com outras palavras.',
-        ],
-        desafio: 'O relato "garrafa térmica" precisa encontrar o item cadastrado como "squeeze de inox".',
-        criterio: 'O item correto aparece entre os cinco primeiros, e você explica por que a busca por palavra falha.',
-      },
-      {
-        titulo: 'Busca híbrida no catálogo',
-        topicos: [
-          'Escrever uma busca textual com filtros de campus e categoria.',
-          'Consultar descrições semelhantes usando embeddings no pgvector.',
-          'Comparar os cinco primeiros resultados em dez relatos de perda.',
-        ],
-        desafio:
-          'Uma pessoa procura um "fone sem fio preto". O item foi cadastrado como "estojo de earbuds escuro". Compare as buscas e explique qual recupera melhor esse registro.',
-        criterio:
-          'Registrar, para cada abordagem, em quantos dos dez relatos o objeto correto aparece entre os cinco primeiros resultados.',
-      },
-      {
-        titulo: 'Pipeline RAG sobre o regulamento',
-        topicos: [
-          'Dividir o regulamento da instituição em trechos com sobreposição.',
-          'Recuperar os trechos mais relevantes para uma pergunta.',
-          'Gerar a resposta citando o trecho e a seção usados.',
-        ],
-        desafio: 'Pergunte: "Em quantos dias um objeto não retirado vai para doação?"',
-        criterio: 'A resposta traz o prazo correto, e a citação aponta a seção do regulamento que o define.',
-      },
-      {
-        titulo: 'Avaliação do RAG',
-        topicos: [
-          'Montar 20 perguntas com a seção esperada do regulamento.',
-          'Testar perguntas sem resposta e exigir que o sistema diga que não encontrou.',
-          'Garantir que uma instituição nunca recupere trechos do regulamento de outra.',
-        ],
-        desafio: 'Logado como instituição A, pergunte sobre uma regra que só existe no regulamento da instituição B.',
-        criterio: 'A recuperação acerta a seção em pelo menos 16 de 20 perguntas, e nenhuma resposta usa documento de outra instituição.',
-      },
-    ],
-  },
-  {
-    titulo: 'Agentes e sistemas de IA',
+    titulo: 'RAG, agentes e IA em produção',
     icone: 'workflow',
     semanas: [
-      {
-        titulo: 'Tool calling no catálogo',
-        topicos: [
-          'Definir a ferramenta buscar_itens com parâmetros tipados e descrições claras.',
-          'Validar os argumentos recebidos antes de consultar o catálogo.',
-          'Devolver ao modelo um resultado curto e estruturado.',
-        ],
-        desafio: 'Pergunta do usuário: "Alguém achou uma mochila vermelha no bloco C esta semana?"',
-        criterio: 'O modelo chama a ferramenta com categoria, cor e local corretos e responde apenas com itens reais do catálogo.',
-      },
-      {
-        titulo: 'Workflow fixo ou agente?',
-        topicos: [
-          'Implementar o atendimento como sequência fixa: extrair, buscar e responder.',
-          'Implementar a mesma tarefa com seleção dinâmica entre duas ferramentas.',
-          'Definir limites de passos, tempo e custo por execução.',
-        ],
-        desafio: 'Um relato ambíguo faz o agente chamar a busca repetidas vezes.',
-        criterio: 'O limite interrompe a execução com mensagem clara, e você compara acerto e custo das duas versões.',
-      },
-      {
-        titulo: 'MCP e confirmação antes de agir',
-        topicos: [
-          'Expor a consulta de itens como ferramenta em um servidor MCP.',
-          'Exigir confirmação explícita antes de criar uma solicitação de devolução.',
-          'Registrar quem confirmou cada ação e quando.',
-        ],
-        desafio: 'O modelo tenta criar uma solicitação sem que o usuário tenha pedido.',
-        criterio: 'Nenhuma solicitação é criada sem confirmação, e o registro mostra a tentativa bloqueada.',
-      },
-      {
-        titulo: 'Projeto final: Java, Python e observabilidade',
-        topicos: [
-          'Integrar a API Java ao serviço Python de IA com um contrato documentado.',
-          'Rastrear cada chamada com um identificador de ponta a ponta.',
-          'Medir taxa de sucesso, custo e falhas por tipo de tarefa.',
-        ],
-        desafio: 'Demonstre o caminho completo, do relato do usuário até a solicitação de devolução criada.',
-        criterio: 'Um relatório mostra, para 20 tarefas, quantas tiveram sucesso, o custo total e as falhas classificadas.',
-      },
+      semana(
+        'RAG',
+        ['Chunking e indexação', 'Recuperação e re-ranking', 'Geração com citação das fontes'],
+        'Construa um RAG que responde perguntas sobre a documentação de uma biblioteca open source.',
+        'Cada resposta cita o trecho usado, e perguntas fora da documentação recebem "não encontrei".',
+      ),
+      semana(
+        'Avaliação de sistemas de IA',
+        ['Métricas de RAG: recall e fidelidade', 'Evals de LLM e conjuntos de teste', 'Custo, latência e guardrails'],
+        'Monte um conjunto de 20 perguntas com respostas esperadas e avalie o seu RAG.',
+        'Você mede recuperação e fidelidade, além do custo e da latência médios por pergunta.',
+      ),
+      semana(
+        'Agentes',
+        ['Workflows versus agentes', 'ReAct e planejamento', 'Limites, memória e segurança'],
+        'Crie um agente com duas ferramentas (busca e calculadora) e compare com um workflow fixo.',
+        'O agente respeita um limite de passos, e você compara acertos e custo das duas versões.',
+      ),
+      semana(
+        'MCP e produção',
+        ['Model Context Protocol', 'Observabilidade de LLM', 'Serviços de IA com FastAPI'],
+        'Exponha uma ferramenta por um servidor MCP e publique um serviço de IA com FastAPI.',
+        'Um cliente MCP chama a ferramenta com sucesso, e cada chamada do serviço gera um trace com tempo e custo.',
+      ),
     ],
   },
 ]
@@ -512,3 +350,4 @@ export function progresso(topicos, concluidos) {
   const total = topicos.length
   return { feitos, total, percentual: total ? Math.round((feitos / total) * 100) : 0 }
 }
+

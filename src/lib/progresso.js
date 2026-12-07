@@ -2,14 +2,12 @@
 // Semana, mês e trilha são sempre calculados a partir desses IDs.
 import { IDS_VALIDOS } from '../data/roadmap.js'
 
-export const CHAVE = 'software-engineer-roadmap:progresso:v2'
+export const CHAVE = 'software-engineer-roadmap:progresso:v3'
 
-// Formato anterior (roadmap de 6 meses, chave "minha-trilha:progresso:v1").
-// Os tópicos antigos não têm equivalência confiável com os 120 tópicos atuais
-// (outro currículo, outra granularidade), então nada é migrado e o registro
-// antigo fica intacto no navegador. Se um ID antigo coincidir exatamente com
-// um ID atual, ele é aproveitado.
-const CHAVE_ANTIGA = 'minha-trilha:progresso:v1'
+// Formatos anteriores não são migrados: a v2 usava os mesmos IDs posicionais,
+// mas para outro currículo (tópicos ligados ao projeto), e a v1 era o roadmap
+// de 6 meses. Reaproveitar esses IDs marcaria tópicos diferentes, então os
+// registros antigos ficam intactos no navegador e o progresso recomeça em zero.
 
 function armazenamento() {
   try {
@@ -27,18 +25,6 @@ function idsValidos(lista) {
   return lista.filter((id) => typeof id === 'string' && IDS_VALIDOS.has(id))
 }
 
-function migrarAntigo(local) {
-  try {
-    const bruto = local.getItem(CHAVE_ANTIGA)
-    if (!bruto) return []
-    const dados = JSON.parse(bruto)
-    const ids = dados && typeof dados.concluidos === 'object' ? Object.keys(dados.concluidos) : []
-    return idsValidos(ids)
-  } catch {
-    return []
-  }
-}
-
 /** Lê e valida o progresso salvo. IDs desconhecidos são ignorados. */
 export function carregarProgresso() {
   const local = armazenamento()
@@ -49,7 +35,7 @@ export function carregarProgresso() {
       const dados = JSON.parse(bruto)
       return { concluidos: new Set(idsValidos(dados?.concluidos)), disponivel: true }
     }
-    return { concluidos: new Set(migrarAntigo(local)), disponivel: true }
+    return { concluidos: new Set(), disponivel: true }
   } catch {
     return { concluidos: new Set(), disponivel: true }
   }

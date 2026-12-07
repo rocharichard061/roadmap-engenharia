@@ -48,6 +48,23 @@
   stroke-linecap: round;
 }
 
+/* Fogo: brasas incandescentes e faíscas em forma de chama. */
+.neve[data-tema='fogo'] .floco-ponto,
+.neve[data-tema='fogo'] .neve-camada[data-camada='1'] .floco-ponto {
+  background: radial-gradient(circle, #ffe1d6 0 22%, #f58a80 48%, #d0403f 80%);
+  box-shadow: 0 0 6px 1px rgb(230 90 85 / 0.6);
+}
+
+.floco-faisca {
+  display: block;
+  fill: #e0514d;
+  filter: drop-shadow(0 0 3px rgb(230 90 85 / 0.65));
+}
+
+.floco-faisca-miolo {
+  fill: #ffbcae;
+}
+
 /* ───────────── Estrutura ───────────── */
 
 .principal {
@@ -102,6 +119,11 @@
   pointer-events: none;
 }
 
+.superficie::after,
+.card::after {
+  border-color: var(--filete);
+}
+
 .rotulo-mono {
   font-family: var(--mono);
   font-size: 13px;
@@ -115,9 +137,13 @@
 
 .cabecalho {
   --tamanho-titulo: clamp(22px, 7.4vw, 40px);
-  --topo: calc(28px + env(safe-area-inset-top));
+  padding: calc(16px + env(safe-area-inset-top)) 0 20px;
+  color: var(--sobre-fundo);
+}
+
+.titulo-bloco {
   position: relative;
-  padding: var(--topo) 0 20px;
+  margin-top: 18px;
 }
 
 .titulo-app {
@@ -136,7 +162,7 @@
 /* O ramo fica ao lado de "ROADMAP" (linha curta), sem tirar espaço da primeira linha. */
 .ramo {
   position: absolute;
-  top: calc(var(--topo) + var(--tamanho-titulo) * 0.98);
+  top: calc(var(--tamanho-titulo) * 0.98);
   right: -4px;
   width: clamp(58px, 22vw, 112px);
   height: auto;
@@ -146,7 +172,45 @@
   margin-top: 10px;
   font-size: 16px;
   font-weight: 500;
+  color: var(--sobre-fundo-2);
+}
+
+/* Seletor Gelo / Fogo */
+.seletor-tema {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--gelo);
+  border-radius: 999px;
+  background: var(--superficie);
+}
+
+.seletor-tema-opcao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   color: var(--texto-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.seletor-tema-opcao[aria-pressed='true'] {
+  background: var(--cobalto);
+  color: #fff;
+}
+
+.seletor-tema-opcao:focus-visible {
+  outline-offset: 3px;
 }
 
 /* ───────────── Progresso ───────────── */
@@ -214,7 +278,7 @@
 }
 
 .card:hover {
-  border-color: #9fb8d1;
+  border-color: var(--borda-hover);
 }
 
 .card:active {
@@ -223,7 +287,7 @@
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--cobalto);
+  outline: 2px solid var(--foco);
   outline-offset: 2px;
 }
 
@@ -278,7 +342,7 @@
 
 /* aba da dobra */
 .dobra::after {
-  background: linear-gradient(225deg, #f4f8fc 0%, #d6e3f0 100%);
+  background: linear-gradient(225deg, var(--dobra-a) 0%, var(--dobra-b) 100%);
   border-bottom-left-radius: 4px;
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
@@ -307,17 +371,27 @@
   margin-left: -6px;
   padding: 0 10px 0 6px;
   border-radius: 10px;
-  color: var(--cobalto);
+  color: var(--acento-fundo);
   font-size: 15px;
   font-weight: 600;
 }
 
 .voltar:active {
-  background: var(--gelo-claro);
+  background: var(--trilho-fundo);
 }
 
 .cabecalho-secao {
   padding: 12px 0 20px;
+  color: var(--sobre-fundo);
+}
+
+.cabecalho-secao .rotulo-mono,
+.vizinhas .rotulo-mono {
+  color: var(--acento-fundo);
+}
+
+.cabecalho-secao .barra {
+  background: var(--trilho-fundo);
 }
 
 .titulo-secao {
@@ -333,7 +407,7 @@
 .progresso-texto {
   margin: 12px 0 8px;
   font-size: 14px;
-  color: var(--texto-2);
+  color: var(--sobre-fundo-2);
   font-variant-numeric: tabular-nums;
 }
 
@@ -382,7 +456,7 @@
 .card-seta {
   grid-column: 2;
   grid-row: 1 / span 3;
-  color: #7d93a8;
+  color: var(--seta);
 }
 
 /* ───────────── Tópicos ───────────── */
@@ -415,7 +489,7 @@
 }
 
 .topico:active {
-  background: #f2f6fa;
+  background: var(--pressionado);
 }
 
 .topico-caixa {
@@ -450,7 +524,7 @@
 }
 
 .topico[data-concluido] .topico-texto {
-  color: #3b5266;
+  color: var(--texto-concluido);
 }
 
 /* ───────────── Desafio e critério ───────────── */
@@ -501,8 +575,12 @@
   border-radius: 10px;
 }
 
+.vizinhas {
+  color: var(--sobre-fundo);
+}
+
 .vizinhas a:active {
-  background: var(--gelo-claro);
+  background: var(--trilho-fundo);
 }
 
 .vizinhas .rotulo-mono {
@@ -536,7 +614,7 @@
 
 @media (min-width: 640px) {
   .cabecalho {
-    --topo: 48px;
+    padding-top: 32px;
   }
 
   .voltar {

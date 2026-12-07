@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, SEM_MOVIMENTO, prefereMenosMovimento } from '../lib/movimento.js'
 
-// Camada decorativa de neve. Fica fora da árvore de acessibilidade e não recebe toques.
+// Camada decorativa de partículas: neve no tema Gelo, faíscas no tema Fogo. Fica fora da árvore de acessibilidade e não recebe toques.
 // Estrutura de transformações (cada uma em um elemento diferente):
 //   .neve-camada  → parallax ligado à rolagem nativa (y)
 //   .floco-queda  → queda contínua (yPercent)
@@ -45,6 +45,17 @@ function Cristal({ tamanho }) {
   )
 }
 
+// Faísca: pequena chama em gota, usada no tema Fogo no lugar do cristal de neve.
+function Faisca({ tamanho }) {
+  const t = tamanho * 2
+  return (
+    <svg width={t * 0.7} height={t} viewBox="0 0 8 12" className="floco-faisca">
+      <path d="M4 11.4C1.9 11.4.8 9.9 1.1 8.2 1.4 6.4 3.2 5.4 3.4.8c1.6 1.7 3.6 4.1 3.6 7 0 2.1-1.3 3.6-3 3.6z" />
+      <path className="floco-faisca-miolo" d="M4 10.4c-.9 0-1.5-.7-1.3-1.6.2-.9.9-1.3 1-3 .8.8 1.6 1.8 1.6 2.9 0 1-.6 1.7-1.3 1.7z" />
+    </svg>
+  )
+}
+
 function usePrefereMenosMovimento() {
   const [reduzir, setReduzir] = useState(prefereMenosMovimento)
   useEffect(() => {
@@ -57,7 +68,7 @@ function usePrefereMenosMovimento() {
   return reduzir
 }
 
-function Neve() {
+function Neve({ tema = 'gelo' }) {
   const raiz = useRef(null)
   const reduzir = usePrefereMenosMovimento()
   const [flocos] = useState(() => gerarFlocos(window.innerWidth < 640 ? 10 : 16, window.innerWidth))
@@ -78,6 +89,16 @@ function Neve() {
         )
         deriva.progress(f.faseDeriva)
         animacoes.push(queda, deriva)
+        // No fogo, cada brasa tremula (brilho) em um terceiro elemento, sem disputar transformações.
+        if (tema === 'fogo') {
+          const brilho = gsap.fromTo(
+            el.firstElementChild.firstElementChild,
+            { opacity: 1 },
+            { opacity: 0.45, duration: 0.5 + (f.id % 5) * 0.18, ease: 'sine.inOut', yoyo: true, repeat: -1 },
+          )
+          brilho.progress(f.faseDeriva)
+          animacoes.push(brilho)
+        }
       })
 
       // Parallax leve: a camada da frente se desloca mais que a do fundo.
@@ -86,16 +107,16 @@ function Neve() {
         gsap.to(camada, { y: fator, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } })
       })
 
-      // Pausa a neve com a aba em segundo plano.
+      // Pausa as partículas com a aba em segundo plano.
       const aoMudarVisibilidade = () => animacoes.forEach((a) => (document.hidden ? a.pause() : a.resume()))
       document.addEventListener('visibilitychange', aoMudarVisibilidade)
       return () => document.removeEventListener('visibilitychange', aoMudarVisibilidade)
     },
-    { scope: raiz, dependencies: [reduzir], revertOnUpdate: true },
+    { scope: raiz, dependencies: [reduzir, tema], revertOnUpdate: true },
   )
 
   return (
-    <div className="neve" ref={raiz} aria-hidden="true" data-estatica={reduzir || undefined}>
+    <div className="neve" ref={raiz} aria-hidden="true" data-tema={tema} data-estatica={reduzir || undefined}>
       {[0, 1].map((camada) => (
         <div key={camada} className="neve-camada" data-camada={camada}>
           {flocos
@@ -109,7 +130,7 @@ function Neve() {
               >
                 <div className="floco-deriva" style={{ opacity: f.opacidade }}>
                   {f.cristal ? (
-                    <Cristal tamanho={f.tamanho} />
+                    tema === 'fogo' ? <Faisca tamanho={f.tamanho} /> : <Cristal tamanho={f.tamanho} />
                   ) : (
                     <span className="floco-ponto" style={{ width: f.tamanho, height: f.tamanho }} />
                   )}
@@ -122,5 +143,5 @@ function Neve() {
   )
 }
 
-// Sem props: marcar tópicos re-renderiza o App, mas nunca recria a neve.
+// Só depende do tema: marcar tópicos re-renderiza o App, mas nunca recria as partículas.
 export default memo(Neve)
