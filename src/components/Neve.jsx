@@ -3,7 +3,7 @@ import { gsap, useGSAP, SEM_MOVIMENTO, prefereMenosMovimento } from '../lib/movi
 
 // Camada decorativa de neve. Fica fora da árvore de acessibilidade e não recebe toques.
 // Duas camadas de profundidade (fundo e frente), cada uma com parallax próprio.
-// O grão de papel fica fora delas (em .neve::before) e não se move.
+// A paisagem de fundo fica em outra camada (.fundo-inverno) e não se move.
 // Estrutura de transformações (cada uma em um elemento diferente):
 //   .neve-camada  → parallax ligado à rolagem nativa (y)
 //   .floco-queda  → queda contínua (yPercent)
@@ -31,7 +31,8 @@ function gerarFlocos(quantidade, larguraTela) {
     const plano = PLANOS[camada]
     // No celular a margem é estreita: ~60% dos flocos caem nas faixas laterais para
     // continuarem visíveis ao lado dos cartões; o restante aparece nos intervalos entre eles.
-    // Os cabeçalhos têm fundo de papel, então nenhum floco cruza título, subtítulo ou contagens.
+    // Uma máscara tira a neve da faixa dos cabeçalhos, então nenhum floco cruza título,
+    // subtítulo ou contagens (ver useFaixaSemNeve).
     const naMargem = margem < 60 && i % 5 !== 0 && i % 5 !== 2
     const x = naMargem
       ? (i % 2 ? larguraTela - aleatorio(4, margem - 2) : aleatorio(2, margem - 4))
@@ -74,9 +75,39 @@ function usePrefereMenosMovimento() {
   return reduzir
 }
 
+// Mantém --neve-livre igual à borda inferior do cabeçalho visível (.zona-texto), em px.
+// Atualiza só uma variável CSS na rolagem e nas trocas de tela; nunca estado React.
+function useFaixaSemNeve(raiz) {
+  useEffect(() => {
+    let agendado = 0
+    const atualizar = () => {
+      agendado = 0
+      const zona = document.querySelector('.zona-texto')
+      const fim = zona ? Math.max(0, Math.round(zona.getBoundingClientRect().bottom)) : 0
+      raiz.current?.style.setProperty('--neve-livre', `${fim}px`)
+    }
+    const agendar = () => {
+      if (!agendado) agendado = requestAnimationFrame(atualizar)
+    }
+    atualizar()
+    window.addEventListener('scroll', agendar, { passive: true })
+    window.addEventListener('resize', agendar)
+    const conteudo = document.getElementById('conteudo')
+    const observador = conteudo ? new MutationObserver(agendar) : null
+    observador?.observe(conteudo, { childList: true, subtree: true })
+    return () => {
+      cancelAnimationFrame(agendado)
+      window.removeEventListener('scroll', agendar)
+      window.removeEventListener('resize', agendar)
+      observador?.disconnect()
+    }
+  }, [raiz])
+}
+
 function Neve() {
   const raiz = useRef(null)
   const reduzir = usePrefereMenosMovimento()
+  useFaixaSemNeve(raiz)
   const [flocos] = useState(() => gerarFlocos(window.innerWidth < 640 ? NO_CELULAR : NO_DESKTOP, window.innerWidth))
 
   useGSAP(

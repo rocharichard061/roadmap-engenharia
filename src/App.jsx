@@ -106,6 +106,7 @@ export default function App() {
 
   return (
     <>
+      <div className="fundo-inverno" aria-hidden="true" />
       <Neve />
       <a
         className="pular"

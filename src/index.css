@@ -34,8 +34,7 @@
 
   --margem: 16px;
   --raio: 16px;
-  --sombra: 0 1px 2px rgb(23 38 56 / 0.05);
-  --grao: 0.035; /* opacidade da textura de papel */
+  --sombra: 0 1px 2px rgb(23 38 56 / 0.06), 0 2px 8px -4px rgb(23 38 56 / 0.08);
 
   color-scheme: light;
   font-family: var(--fonte);

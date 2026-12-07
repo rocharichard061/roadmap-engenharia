@@ -54,37 +54,46 @@
   transform-origin: 50% 50%;
 }
 
-/* Fundo de papel branco-neve: grão finíssimo e estático, fora da camada que faz parallax. */
-.neve {
-  background: var(--neve);
-}
-
-.neve::before,
-.papel::before {
-  content: '';
-  position: absolute;
+/* Fundo: paisagem de inverno em aquarela, fixa atrás de tudo (não rola nem faz parallax).
+   O título fica sobre o céu branco do topo; o lago aparece sempre na base da tela. */
+.fundo-inverno {
+  position: fixed;
   inset: 0;
-  z-index: -1;
-  background: url('./assets/textura/papel.svg') repeat;
-  background-attachment: fixed;
-  opacity: var(--grao);
+  z-index: 0;
+  background-color: #fbf9f7; /* cor do papel da aquarela, enquanto a imagem carrega */
+  background-image: url('/images/winter-background.webp');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
   pointer-events: none;
 }
 
-.neve::before {
-  z-index: 0;
+/* Em telas mais largas que a imagem (desktop, tablet deitado), o cover mostra só a parte
+   do lago. Um véu na cor do papel da aquarela recria o céu branco atrás do título. */
+.fundo-inverno::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: linear-gradient(
+    to bottom,
+    rgb(251 249 247 / 0.94) 0%,
+    rgb(251 249 247 / 0.8) 26%,
+    rgb(251 249 247 / 0) 55%
+  );
 }
 
-/* Blocos de texto sobre o fundo (cabeçalhos) usam o mesmo papel com o grão alinhado:
-   os flocos passam por trás deles e nunca cruzam título, subtítulo ou contagens. */
-.papel {
-  position: relative;
-  isolation: isolate;
-  margin-left: calc(-1 * var(--margem));
-  margin-right: calc(-1 * var(--margem));
-  padding-left: var(--margem);
-  padding-right: var(--margem);
-  background: var(--neve);
+@media (min-aspect-ratio: 3 / 4) {
+  .fundo-inverno::after {
+    display: block;
+  }
+}
+
+/* A neve passa por trás do texto dos cabeçalhos: a faixa da tela ocupada por eles
+   (até --neve-livre, atualizada na rolagem) fica sem flocos, com transição suave. */
+.neve {
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--neve-livre, 0px), #000 calc(var(--neve-livre, 0px) + 56px));
+  mask-image: linear-gradient(to bottom, transparent var(--neve-livre, 0px), #000 calc(var(--neve-livre, 0px) + 56px));
 }
 
 /* ───────────── Estrutura ───────────── */
@@ -297,33 +306,17 @@
   white-space: nowrap;
 }
 
-/* Dobra de papel pequena, de branco para azul-gelo, no canto superior direito. */
+/* Dobra de papel pequena, de branco para azul-gelo, no canto superior direito.
+   É desenhada dentro do cartão, então funciona sobre qualquer fundo. */
 .dobra {
   position: absolute;
   top: 0;
   right: 0;
-  width: 18px;
-  height: 18px;
-}
-
-.dobra::before,
-.dobra::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-/* o canto dobrado deixa ver o fundo */
-.dobra::before {
-  background: var(--neve);
-  clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-
-/* aba da dobra */
-.dobra::after {
-  background: linear-gradient(225deg, #ffffff 0%, #d7e4ef 100%);
-  border-bottom-left-radius: 3px;
-  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(225deg, #ffffff 0%, #ffffff 46%, #c9d9e7 50%, #e3ecf4 62%, #f4f8fb 100%);
+  border-bottom-left-radius: 4px;
+  box-shadow: -1px 1px 2px rgb(23 38 56 / 0.06);
 }
 
 .selo-concluido {
@@ -556,8 +549,10 @@
   align-content: start;
   gap: 4px;
   min-height: 44px;
-  padding: 10px 4px;
-  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--gelo);
+  border-radius: 12px;
+  background: var(--superficie);
 }
 
 .vizinhas {
@@ -565,7 +560,7 @@
 }
 
 .vizinhas a:active {
-  background: var(--trilho-fundo);
+  border-color: var(--cobalto);
 }
 
 .vizinhas .rotulo-mono {

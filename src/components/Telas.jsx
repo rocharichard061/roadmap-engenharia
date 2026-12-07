@@ -39,7 +39,7 @@ export function TelaInicio({ concluidos, disponivel }) {
   const geral = progresso(TOPICOS, concluidos)
   return (
     <div className="tela tela-inicio">
-      <header className="cabecalho papel">
+      <header className="cabecalho zona-texto">
         <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
           <span className="titulo-linha">Software Engineer</span>{' '}
           <span className="titulo-linha titulo-linha--ramo">
@@ -108,7 +108,7 @@ export function TelaMes({ mesNumero, concluidos }) {
   return (
     <div className="tela tela-mes">
       <Voltar href={linkInicio()}>Todos os meses</Voltar>
-      <header className="cabecalho-secao papel">
+      <header className="cabecalho-secao zona-texto">
         <p className="rotulo-mono">MÊS {mes.numero}</p>
         <h1 className="titulo-secao" id="titulo-tela" tabIndex={-1}>
           {mes.titulo}
@@ -171,7 +171,7 @@ export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, on
   return (
     <div className="tela tela-semana">
       <Voltar href={linkMes(mes.numero)}>Mês {mes.numero}</Voltar>
-      <header className="cabecalho-secao papel">
+      <header className="cabecalho-secao zona-texto">
         <p className="rotulo-mono">
           Mês {mes.numero} / Semana {semana.numero}
         </p>
