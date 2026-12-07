@@ -62,8 +62,11 @@
 /* Tema Dark Space: mesma interface, só cores e fundo mudam (céu estrelado). */
 :root[data-tema='escuro'] {
   --neve: #050608;
-  --superficie: #14171d;
-  --superficie-suave: #14171d;
+  /* Vidro fumê: alfa só na cor de fundo (o texto e os ícones continuam opacos).
+     Uma única camada por superfície independente; o conteúdo interno é transparente. */
+  --superficie: rgb(24 28 36 / 0.2);
+  --superficie-suave: rgb(24 28 36 / 0.2);
+  --vidro-hover: rgb(34 41 53 / 0.26);
   --texto: #f5f7fa;
   --titulo: #f5f7fa;
   --subtitulo: #c9ced6;
@@ -71,9 +74,9 @@
   --texto-leitura: #c9ced6;
   --texto-2: #c9ced6;
   --cobalto: #8ab4f8; /* acento: rótulos, ícones lineares e foco */
-  --gelo: #2a303a;
-  --gelo-suave: #232831;
-  --gelo-claro: #2a303a;
+  --gelo: rgb(205 220 240 / 0.24); /* borda clara de 1 px */
+  --gelo-suave: rgb(205 220 240 / 0.14); /* divisórias entre tópicos */
+  --gelo-claro: rgb(205 220 240 / 0.18); /* trilho das barras */
   --pinho: #4cc38a;
   --caixa: #8a97a8;
 
@@ -81,15 +84,16 @@
   --sobre-fundo-2: #c9ced6;
   --acento-fundo: #8ab4f8;
   --pinho-fundo: #6fd6a3;
-  --foco: #8ab4f8;
-  --trilho-fundo: #2a303a;
-  --borda-hover: #3b4350;
-  --pressionado: #1b1f26;
+  --foco: #a9caff;
+  --trilho-fundo: rgb(205 220 240 / 0.18);
+  --borda-hover: rgb(205 220 240 / 0.4);
+  --pressionado: rgb(255 255 255 / 0.06);
   --seta: #8a97a8;
   --texto-concluido: #b5bcc6;
   --check-marcado: #0b1a12;
-  --dobra-gradiente: linear-gradient(225deg, #14171d 0%, #14171d 46%, #4a5463 50%, #353d49 62%, #232831 100%);
-  --sombra: 0 1px 2px rgb(0 0 0 / 0.5), 0 2px 8px -4px rgb(0 0 0 / 0.6);
+  /* o canto "dobrado" fica transparente (deixa ver o céu); só a aba é desenhada */
+  --dobra-gradiente: linear-gradient(225deg, transparent 0%, transparent 47%, #6a7480 50%, #4a525d 62%, #343a44 100%);
+  --sombra: none;
 
   color-scheme: dark;
 }
