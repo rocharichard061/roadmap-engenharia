@@ -1,8 +1,8 @@
 # Software Engineer Roadmap
 
-Roadmap de estudos mobile-first de 10 meses: Java e POO, Spring, banco de dados, segurança,
-DevOps, System Design, AWS e IA. Navegação em três níveis — **Início → Mês → Semana** — com
-40 semanas e 120 tópicos de estudo marcáveis. Cada semana traz um exercício de fixação e um critério de aceite.
+Roadmap de estudos mobile-first de 14 meses: Java e POO, Spring, banco de dados, segurança,
+DevOps, concorrência, System Design, Kafka, AWS, Kubernetes, IA e preparação para entrevistas. Navegação em três níveis — **Início → Mês → Semana** — com
+56 semanas e 168 tópicos de estudo marcáveis. Cada semana traz um exercício de fixação e um critério de aceite.
 
 ## Executar
 
@@ -22,13 +22,15 @@ Na Vercel, o projeto é detectado como Vite (build `npm run build`, saída `dist
 Todo o currículo está em [`src/data/roadmap.js`](src/data/roadmap.js): para cada mês, o título, o ícone e as
 quatro semanas, cada uma com título, três tópicos, exercício (desafio) e critério de aceite.
 
-Os IDs são derivados da posição (`m02`, `m02-s03`, `m02-s03-t1`). Edite os textos à vontade, mas não reordene
-semanas ou tópicos que você já marcou, porque o progresso salvo usa esses IDs.
+Cada mês tem um `id` fixo (`m07`), independente da posição em que aparece; semanas e tópicos derivam dele
+(`m07-s02`, `m07-s02-t1`). Por isso dá para reordenar ou intercalar meses sem perder marcações. Não troque o `id`
+de um mês nem reordene semanas e tópicos dentro dele. Os meses `m11`–`m14` foram adicionados depois e intercalados
+na ordem de estudo, então o número exibido nem sempre coincide com o id.
 
 ## Progresso
 
 - Fica no `localStorage`, chave `software-engineer-roadmap:progresso:v3`, como lista de tópicos concluídos.
-- Semana, mês e trilha são calculados a partir dos tópicos (÷ 3, ÷ 12, ÷ 120); só o percentual exibido é arredondado.
+- Semana, mês e trilha são calculados a partir dos tópicos (÷ 3, ÷ 12, ÷ 168); só o percentual exibido é arredondado.
 - IDs desconhecidos são ignorados na leitura.
 - Versões anteriores (`…:progresso:v2`, com tópicos ligados ao projeto, e `minha-trilha:progresso:v1`) não são
   migradas, porque os mesmos IDs apontavam para outros tópicos. Os registros antigos ficam intactos no navegador.
@@ -49,7 +51,7 @@ semanas ou tópicos que você já marcou, porque o progresso salvo usa esses IDs
 
 ```
 src/
-  data/roadmap.js       currículo (10 meses × 4 semanas × 3 tópicos)
+  data/roadmap.js       currículo (14 meses × 4 semanas × 3 tópicos)
   lib/                  rotas, progresso (localStorage) e configuração do GSAP
   components/           telas, neve, ramo, ícones e barra de progresso
   assets/icones/        SVGs de marca

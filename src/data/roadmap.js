@@ -1,13 +1,19 @@
-// Currículo do Software Engineer Roadmap: 10 meses × 4 semanas × 3 tópicos de estudo.
+// Currículo do Software Engineer Roadmap: 14 meses × 4 semanas × 3 tópicos de estudo,
+// em ordem de pré-requisitos (cada mês usa o que veio antes).
 //
-// Os IDs são estáveis e derivados da posição: mês "m01", semana "m01-s02",
-// tópico "m01-s02-t3". O progresso salvo no navegador usa esses IDs, então
-// edite os textos à vontade, mas não reordene semanas nem tópicos já marcados.
+// Cada mês tem um `id` fixo, independente da posição em que aparece. Semanas e tópicos
+// derivam dele: semana "m07-s02", tópico "m07-s02-t3". O progresso salvo no navegador
+// usa esses IDs, então dá para reordenar meses sem perder marcações. Não troque o `id`
+// de um mês nem reordene semanas ou tópicos dentro dele.
+//
+// Os meses m11–m14 foram adicionados depois e intercalados na ordem de estudo; por isso
+// o número exibido ("MÊS 07") nem sempre coincide com o id ("m11").
 
 const semana = (titulo, topicos, desafio, criterio) => ({ titulo, topicos, desafio, criterio })
 
 const MESES_BRUTOS = [
   {
+    id: 'm01',
     titulo: 'Java e Orientação a Objetos',
     icone: 'java',
     semanas: [
@@ -38,6 +44,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm02',
     titulo: 'Java moderno e estruturas de dados',
     icone: 'estruturas',
     semanas: [
@@ -68,6 +75,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm03',
     titulo: 'Spring e APIs REST',
     icone: 'spring',
     semanas: [
@@ -98,6 +106,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm04',
     titulo: 'Banco de dados, SQL e JPA',
     icone: 'postgresql',
     semanas: [
@@ -128,6 +137,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm05',
     titulo: 'Spring Security e testes',
     icone: 'escudo',
     semanas: [
@@ -158,6 +168,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm06',
     titulo: 'Docker, CI/CD e observabilidade',
     icone: 'docker',
     semanas: [
@@ -188,6 +199,38 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm11',
+    titulo: 'Concorrência, JVM e desempenho',
+    icone: 'threads',
+    semanas: [
+      semana(
+        'Threads e sincronização',
+        ['Threads, Runnable e ExecutorService', 'synchronized, locks e condições de corrida', 'Coleções concorrentes e classes Atomic'],
+        'Simule 1.000 depósitos simultâneos em uma conta bancária e corrija a condição de corrida.',
+        'Sem sincronização o saldo final varia entre execuções; com a correção ele é sempre o esperado em 20 execuções seguidas.',
+      ),
+      semana(
+        'Concorrência moderna',
+        ['CompletableFuture e composição assíncrona', 'Virtual threads no Java 21', 'Timeouts, cancelamento e erros assíncronos'],
+        'Consulte três serviços simulados em paralelo e combine as respostas, com timeout de 2 segundos.',
+        'O tempo total fica próximo do serviço mais lento, e um serviço que estoura o timeout não derruba a resposta.',
+      ),
+      semana(
+        'A JVM por dentro',
+        ['Memória: heap, stack e metaspace', 'Garbage collectors e pausas', 'Class loading e compilação JIT'],
+        'Provoque um OutOfMemoryError de propósito e analise o heap dump gerado.',
+        'Você aponta no heap dump o objeto que acumulou memória e explica a correção.',
+      ),
+      semana(
+        'Desempenho medido',
+        ['Profiling com Java Flight Recorder', 'Microbenchmarks com JMH', 'Testes de carga com k6 ou Gatling'],
+        'Encontre o gargalo de um endpoint lento da API de tarefas e melhore-o.',
+        'Um teste de carga mostra latência p95 e vazão antes e depois, e o profiling aponta a causa.',
+      ),
+    ],
+  },
+  {
+    id: 'm07',
     titulo: 'System Design',
     icone: 'arquitetura',
     semanas: [
@@ -218,6 +261,38 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm12',
+    titulo: 'Kafka e arquitetura orientada a eventos',
+    icone: 'eventos',
+    semanas: [
+      semana(
+        'Fundamentos do Kafka',
+        ['Tópicos, partições e offsets', 'Producers, consumers e consumer groups', 'Retenção, replicação e ordenação por chave'],
+        'Suba um Kafka com Docker Compose e publique eventos de pedidos usando o cliente como chave.',
+        'Eventos do mesmo cliente chegam em ordem, e dois consumidores do mesmo grupo dividem as partições.',
+      ),
+      semana(
+        'Kafka com Spring',
+        ['Spring for Apache Kafka', 'Serialização JSON e Avro com Schema Registry', 'Retentativas e dead letter topic'],
+        'Faça a API de tarefas publicar um evento ao concluir uma tarefa e consuma-o em outro serviço.',
+        'Uma mensagem com falha vai para o dead letter topic depois das tentativas, sem travar o consumidor.',
+      ),
+      semana(
+        'Garantias de entrega',
+        ['At-most-once, at-least-once e exactly-once', 'Consumidores idempotentes', 'Padrão Outbox na prática'],
+        'Derrube o consumidor no meio do processamento e reinicie-o.',
+        'Nenhum evento se perde, e nenhum efeito é aplicado duas vezes.',
+      ),
+      semana(
+        'Arquitetura orientada a eventos',
+        ['Eventos versus requisição e resposta', 'Event sourcing', 'CQRS e projeções de leitura'],
+        'Modele uma conta bancária com event sourcing e uma projeção de saldo.',
+        'O saldo é reconstruído a partir dos eventos, e a projeção de leitura mostra o mesmo valor.',
+      ),
+    ],
+  },
+  {
+    id: 'm08',
     titulo: 'Cloud na AWS',
     icone: 'aws',
     semanas: [
@@ -248,6 +323,38 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm13',
+    titulo: 'Kubernetes e cloud native',
+    icone: 'kubernetes',
+    semanas: [
+      semana(
+        'Fundamentos do Kubernetes',
+        ['Arquitetura: control plane e nodes', 'Pods, ReplicaSets e Deployments', 'kubectl e cluster local com kind ou minikube'],
+        'Faça o deploy da API de tarefas em um cluster local com três réplicas.',
+        'Ao apagar um pod, o Kubernetes cria outro, e a API continua respondendo.',
+      ),
+      semana(
+        'Rede e configuração',
+        ['Services e Ingress', 'ConfigMaps e Secrets', 'Probes de liveness e readiness'],
+        'Exponha a API por um Ingress, com configuração e senha do banco fora da imagem.',
+        'Um pod que falha no readiness não recebe tráfego, e trocar o ConfigMap não exige gerar outra imagem.',
+      ),
+      semana(
+        'Operação no cluster',
+        ['Requests, limits e autoscaling (HPA)', 'Rolling update e rollback', 'Empacotamento com Helm'],
+        'Empacote a API em um chart Helm e faça uma atualização sem indisponibilidade.',
+        'O HPA aumenta as réplicas sob carga, e um comando de rollback volta à versão anterior.',
+      ),
+      semana(
+        'Kubernetes em produção',
+        ['Clusters gerenciados como o Amazon EKS', 'GitOps com Argo CD', 'Monitoramento do cluster com Prometheus e Grafana'],
+        'Automatize o deploy no cluster a partir de um commit na branch main.',
+        'Um commit gera o deploy sem comandos manuais, e um painel mostra CPU e memória por pod.',
+      ),
+    ],
+  },
+  {
+    id: 'm09',
     titulo: 'Python, IA e busca semântica',
     icone: 'python',
     semanas: [
@@ -278,6 +385,7 @@ const MESES_BRUTOS = [
     ],
   },
   {
+    id: 'm10',
     titulo: 'RAG, agentes e IA em produção',
     icone: 'workflow',
     semanas: [
@@ -307,13 +415,44 @@ const MESES_BRUTOS = [
       ),
     ],
   },
+  {
+    id: 'm14',
+    titulo: 'Entrevistas e portfólio',
+    icone: 'maleta',
+    semanas: [
+      semana(
+        'Algoritmos para entrevistas',
+        ['Dois ponteiros, janela deslizante e hashing', 'Recursão, backtracking e grafos (BFS e DFS)', 'Programação dinâmica básica'],
+        'Resolva 15 problemas de nível fácil e médio, cinco de cada grupo de padrões, cronometrando cada um.',
+        'Você resolve pelo menos 12 dos 15 em até 30 minutos cada e explica a complexidade de cada solução.',
+      ),
+      semana(
+        'Entrevista de System Design',
+        ['Roteiro de 45 minutos: requisitos, estimativas e desenho', 'Casos clássicos: feed, chat e notificações', 'Como comunicar trade-offs'],
+        'Simule uma entrevista de 45 minutos desenhando um sistema de chat e grave-se.',
+        'A gravação cobre requisitos, estimativas, componentes e pelo menos dois trade-offs dentro do tempo.',
+      ),
+      semana(
+        'Projeto de portfólio',
+        ['Escopo de um projeto com Spring, banco, Docker e nuvem', 'README, diagrama de arquitetura e demonstração', 'Testes, CI e deploy público'],
+        'Publique no GitHub um projeto completo com link de demonstração.',
+        'Uma pessoa de fora roda o projeto pelo README e entende a arquitetura pelo diagrama.',
+      ),
+      semana(
+        'Processo seletivo',
+        ['Currículo, LinkedIn e GitHub', 'Perguntas comportamentais com o método STAR', 'Inglês técnico e entrevista simulada'],
+        'Faça uma entrevista simulada completa com um colega: comportamental, técnica e de design.',
+        'Você recebe feedback por escrito e transforma cada ponto fraco em um tópico de revisão.',
+      ),
+    ],
+  },
 ]
 
 const doisDigitos = (n) => String(n).padStart(2, '0')
 
 export const MESES = MESES_BRUTOS.map((mes, i) => {
-  const numero = doisDigitos(i + 1)
-  const id = `m${numero}`
+  const numero = doisDigitos(i + 1) // número exibido e usado na rota
+  const { id } = mes // identificador fixo do progresso
   return {
     id,
     numero,

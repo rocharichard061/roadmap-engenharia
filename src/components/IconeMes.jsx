@@ -7,6 +7,7 @@ import postgresql from '../assets/icones/postgresql-original.svg'
 import docker from '../assets/icones/docker-original.svg'
 import aws from '../assets/icones/amazonwebservices-original-wordmark.svg'
 import python from '../assets/icones/python-original.svg'
+import kubernetes from '../assets/icones/kubernetes-original.svg'
 
 // viewBox recortado ao desenho (alinha à margem esquerda); largura e altura ajustadas para peso visual semelhante (tamanho óptico).
 // Cada símbolo ocupa uma área de ~36 × 36 px; o tamanho dentro dela foi ajustado pelo peso visual
@@ -18,9 +19,33 @@ const MARCAS = {
   docker: { src: docker, largura: 44, altura: 25 },
   aws: { src: aws, largura: 42, altura: 25 },
   python: { src: python, largura: 30, altura: 33 },
+  kubernetes: { src: kubernetes, largura: 33, altura: 32 },
 }
 
 const CONCEITOS = {
+  // Tarefas em paralelo: concorrência.
+  threads: (
+    <>
+      <path d="M4 9h17M17.5 5.5 21 9l-3.5 3.5" />
+      <path d="M4 16h23M23.5 12.5 27 16l-3.5 3.5" />
+      <path d="M4 23h13M13.5 19.5 17 23l-3.5 3.5" />
+    </>
+  ),
+  // Log particionado com saída de eventos: Kafka e mensageria.
+  eventos: (
+    <>
+      <rect x="2.5" y="7" width="20" height="18" rx="2.5" />
+      <path d="M9.2 7v18M15.8 7v18" />
+      <path d="M22.5 16h7M26.5 12.5l3.2 3.5-3.2 3.5" />
+    </>
+  ),
+  // Maleta: carreira e entrevistas.
+  maleta: (
+    <>
+      <rect x="4" y="10" width="24" height="17" rx="2.5" />
+      <path d="M12 10V7.5A2.5 2.5 0 0 1 14.5 5h3A2.5 2.5 0 0 1 20 7.5V10M4 17h24M14 17v2.5h4V17" />
+    </>
+  ),
   // Três componentes conectados em hierarquia.
   arquitetura: (
     <>
