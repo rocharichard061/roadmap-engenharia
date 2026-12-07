@@ -1,5 +1,4 @@
 import Ramo from './Ramo.jsx'
-import Fogueira from './Fogueira.jsx'
 import IconeMes from './IconeMes.jsx'
 import BarraProgresso from './BarraProgresso.jsx'
 import { MESES, TOPICOS, obterMes, progresso, topicosDoMes } from '../data/roadmap.js'
@@ -34,60 +33,46 @@ function AvisoArmazenamento({ disponivel }) {
   )
 }
 
-// ───────────────────────────── Tema ─────────────────────────────
-
-const OPCOES_TEMA = [
-  {
-    id: 'gelo',
-    rotulo: 'Gelo',
-    icone: 'M8 1.5v13M2.4 4.8l11.2 6.4M2.4 11.2l11.2-6.4M8 3.6 6.6 2.4M8 3.6l1.4-1.2M8 12.4l-1.4 1.2M8 12.4l1.4 1.2',
-  },
-  {
-    id: 'fogo',
-    rotulo: 'Fogo',
-    icone: 'M8 14.5c-3 0-4.8-2.2-4.2-4.9.5-2.3 2.6-3.3 2.8-6.6 2.2 1.6 3.1 3.6 2.8 5.3 1-.6 1.6-1.7 1.6-3 2 1.6 3.3 3.6 2.8 6-.5 2.1-2.3 3.2-5.8 3.2z',
-  },
-]
-
-function SeletorTema({ tema, onTrocar }) {
+// Neve pousada sobre a borda de cima do cartão de progresso (só ali, para não repetir enfeite).
+function NeveAcumulada() {
   return (
-    <div className="seletor-tema" role="group" aria-label="Tema visual">
-      {OPCOES_TEMA.map((opcao) => (
-        <button
-          key={opcao.id}
-          type="button"
-          className="seletor-tema-opcao"
-          aria-pressed={tema === opcao.id}
-          onClick={() => onTrocar(opcao.id)}
-        >
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
-            <path d={opcao.icone} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          {opcao.rotulo}
-        </button>
-      ))}
-    </div>
+    <svg className="neve-acumulada" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="neve-acumulada-sombra" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.45" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#eaf1f8" />
+        </linearGradient>
+      </defs>
+      <path
+        className="neve-acumulada-massa"
+        d="M0 22C4 22 6 14 14 13 20 12 22 6 32 6 42 6 44 11 52 11 60 11 64 3 76 3 88 3 90 10 100 10 108 10 112 6 120 6 130 6 132 12 142 12 152 12 156 2 170 2 184 2 186 10 196 10 204 10 208 6 216 6 226 6 228 11 238 11 248 11 250 5 262 5 274 5 276 12 286 13 294 14 296 20 300 22V24H0z"
+      />
+      <path
+        className="neve-acumulada-contorno"
+        d="M0 22C4 22 6 14 14 13 20 12 22 6 32 6 42 6 44 11 52 11 60 11 64 3 76 3 88 3 90 10 100 10 108 10 112 6 120 6 130 6 132 12 142 12 152 12 156 2 170 2 184 2 186 10 196 10 204 10 208 6 216 6 226 6 228 11 238 11 248 11 250 5 262 5 274 5 276 12 286 13 294 14 296 20 300 22"
+      />
+    </svg>
   )
 }
 
 // ───────────────────────────── Início ─────────────────────────────
 
-export function TelaInicio({ concluidos, disponivel, tema, onTrocarTema }) {
+export function TelaInicio({ concluidos, disponivel }) {
   const geral = progresso(TOPICOS, concluidos)
   return (
     <div className="tela tela-inicio">
       <header className="cabecalho">
-        <SeletorTema tema={tema} onTrocar={onTrocarTema} />
         <div className="titulo-bloco">
           <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
             <span className="titulo-linha">Software Engineer</span> <span className="titulo-linha">Roadmap</span>
           </h1>
-          {tema === 'fogo' ? <Fogueira className="ramo" /> : <Ramo className="ramo" />}
+          <Ramo className="ramo" />
         </div>
-        <p className="subtitulo">Back-end, Cloud e IA</p>
+        <p className="subtitulo">Backend, Cloud e IA</p>
       </header>
 
       <section className="progresso-geral superficie" aria-labelledby="progresso-trilha">
+        <NeveAcumulada />
         <div className="progresso-linha">
           <h2 id="progresso-trilha" className="progresso-rotulo">
             Progresso da trilha

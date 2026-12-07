@@ -36,14 +36,12 @@ semanas ou tópicos que você já marcou, porque o progresso salvo usa esses IDs
 
 ## Visual e movimento
 
-- Dois temas, escolhidos no topo da tela inicial e lembrados no navegador:
-  - **Gelo** (padrão): caderno de engenharia na neve, ramo de pinheiro e flocos caindo.
-  - **Fogo**: fundo de carvão com brilho de brasa, folhas claras, vermelho suave, fogueira e brasas caindo.
-  As cores ficam em tokens CSS em `src/index.css` (`:root` e `:root[data-tema='fogo']`).
-- Inter + IBM Plex Mono (com fontes de sistema como reserva).
+- Paleta "caderno de engenharia na neve", com ramo de pinheiro e flocos caindo. As cores ficam em tokens CSS em `src/index.css`.
+- Space Grotesk nos títulos, Inter (com tamanho óptico) no corpo e IBM Plex Mono nos rótulos, com fontes de sistema como reserva.
+- Neve em três planos (fundo desfocado, meio e cristais girando na frente), neve acumulada sobre o cartão de progresso e geada suave nos cantos do fundo.
 - Ícones de marca: SVGs do [Devicon](https://devicon.dev/) (MIT) em `src/assets/icones/`, com o `viewBox`
   recortado ao desenho para alinhar à margem do título. Conceitos (System Design, RAG, agentes) usam ícones lineares próprios.
-- Partículas em GSAP (neve ou brasas): camada decorativa (`aria-hidden`, sem receber toques), queda e deriva em elementos diferentes do
+- Neve em GSAP: camada decorativa (`aria-hidden`, sem receber toques), queda e deriva em elementos diferentes do
   parallax de rolagem, pausa com a aba em segundo plano e desliga com `prefers-reduced-motion`.
 
 ## Estrutura

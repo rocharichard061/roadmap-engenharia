@@ -36,6 +36,11 @@
   background: #9bb3cb;
 }
 
+/* Plano do fundo: borda suave, como se estivesse fora de foco. */
+.neve-camada[data-camada='0'] .floco-ponto {
+  background: radial-gradient(circle, #9bb3cb 38%, rgb(155 179 203 / 0) 72%);
+}
+
 .neve-camada[data-camada='1'] .floco-ponto {
   background: #8aa5c0;
 }
@@ -46,23 +51,24 @@
   stroke: #86a1bc;
   stroke-width: 1.15;
   stroke-linecap: round;
+  transform-origin: 50% 50%;
 }
 
-/* Fogo: brasas incandescentes e faíscas em forma de chama. */
-.neve[data-tema='fogo'] .floco-ponto,
-.neve[data-tema='fogo'] .neve-camada[data-camada='1'] .floco-ponto {
-  background: radial-gradient(circle, #ffe1d6 0 22%, #f58a80 48%, #d0403f 80%);
-  box-shadow: 0 0 6px 1px rgb(230 90 85 / 0.6);
+/* Cristais da frente: maiores e um pouco mais definidos. */
+.neve-camada[data-camada='2'] .floco-cristal {
+  stroke: #7d9ab7;
+  stroke-width: 0.95;
 }
 
-.floco-faisca {
-  display: block;
-  fill: #e0514d;
-  filter: drop-shadow(0 0 3px rgb(230 90 85 / 0.65));
-}
-
-.floco-faisca-miolo {
-  fill: #ffbcae;
+/* Fundo de inverno: o branco-neve esfria um pouco até a base, com geada nos cantos.
+   Fica na camada fixa da neve, então não rola junto com o conteúdo. */
+.neve {
+  background:
+    radial-gradient(55% 32% at 0% 0%, rgb(197 213 228 / 0.42), transparent 72%),
+    radial-gradient(45% 26% at 100% 4%, rgb(197 213 228 / 0.28), transparent 70%),
+    radial-gradient(60% 34% at 100% 100%, rgb(197 213 228 / 0.45), transparent 72%),
+    radial-gradient(50% 28% at 0% 100%, rgb(197 213 228 / 0.3), transparent 70%),
+    linear-gradient(to bottom, #f6f9fc 0%, #eef4fa 100%);
 }
 
 /* ───────────── Estrutura ───────────── */
@@ -137,20 +143,20 @@
 
 .cabecalho {
   --tamanho-titulo: clamp(22px, 7.4vw, 40px);
-  padding: calc(16px + env(safe-area-inset-top)) 0 20px;
+  padding: calc(28px + env(safe-area-inset-top)) 0 20px;
   color: var(--sobre-fundo);
 }
 
 .titulo-bloco {
   position: relative;
-  margin-top: 18px;
 }
 
 .titulo-app {
+  font-family: var(--fonte-titulo);
   font-size: var(--tamanho-titulo);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -175,48 +181,36 @@
   color: var(--sobre-fundo-2);
 }
 
-/* Seletor Gelo / Fogo */
-.seletor-tema {
-  display: inline-flex;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--gelo);
-  border-radius: 999px;
-  background: var(--superficie);
-}
-
-.seletor-tema-opcao {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--texto-2);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.seletor-tema-opcao[aria-pressed='true'] {
-  background: var(--cobalto);
-  color: #fff;
-}
-
-.seletor-tema-opcao:focus-visible {
-  outline-offset: 3px;
-}
-
 /* ───────────── Progresso ───────────── */
 
 .progresso-geral {
-  padding: 16px 18px;
+  margin-top: 10px;
+  padding: 18px 18px 16px;
+}
+
+/* Neve acumulada: cobre a borda superior do cartão como neve num parapeito. */
+.neve-acumulada {
+  position: absolute;
+  top: -14px;
+  left: 6px;
+  right: 6px;
+  z-index: 2;
+  width: calc(100% - 12px);
+  height: 20px;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(40 83 199 / 0.06));
+}
+
+.neve-acumulada-massa {
+  fill: url(#neve-acumulada-sombra);
+}
+
+.neve-acumulada-contorno {
+  fill: none;
+  stroke: #d3e0ec;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
 }
 
 .progresso-linha {
@@ -228,12 +222,15 @@
 }
 
 .progresso-rotulo {
-  font-size: 15px;
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .progresso-percentual {
-  font-size: 15px;
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
   font-weight: 700;
   color: var(--pinho);
   font-variant-numeric: tabular-nums;
@@ -298,10 +295,11 @@
 
 .card-mes-titulo {
   margin-top: 6px;
+  font-family: var(--fonte-titulo);
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
@@ -396,10 +394,11 @@
 
 .titulo-secao {
   margin-top: 6px;
-  font-size: clamp(24px, 7vw, 30px);
-  font-weight: 750;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(25px, 7.2vw, 32px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -432,9 +431,11 @@
 
 .card-semana-titulo {
   margin-top: 4px;
-  font-size: 17px;
+  font-family: var(--fonte-titulo);
+  font-size: 18px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
 
@@ -519,7 +520,9 @@
 
 .topico-texto {
   font-size: 16px;
+  font-weight: 450;
   line-height: 24px;
+  letter-spacing: -0.006em;
   overflow-wrap: anywhere;
 }
 
@@ -614,7 +617,7 @@
 
 @media (min-width: 640px) {
   .cabecalho {
-    padding-top: 32px;
+    padding-top: 48px;
   }
 
   .voltar {

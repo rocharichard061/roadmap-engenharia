@@ -13,7 +13,7 @@
   --baga: #a64048; /* só nas bagas do ramo */
   --caixa: #8aa0b5; /* contorno do checkbox vazio */
 
-  /* Papéis derivados (o tema Fogo redefine) */
+  /* Papéis derivados */
   --sobre-fundo: var(--texto); /* texto direto sobre o fundo */
   --sobre-fundo-2: var(--texto-2);
   --acento-fundo: var(--cobalto); /* links e rótulos sobre o fundo */
@@ -26,8 +26,9 @@
   --dobra-b: #d6e3f0;
   --seta: #7d93a8;
   --texto-concluido: #3b5266;
-  --brilho-fundo: none;
 
+  /* Títulos com personalidade técnica; corpo otimizado para leitura; mono só nos rótulos. */
+  --fonte-titulo: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
@@ -42,42 +43,12 @@
   color: var(--texto);
   background: var(--neve);
   font-synthesis: none;
+  font-optical-sizing: auto;
+  font-feature-settings: 'cv11', 'ss01'; /* Inter: "a" de um andar e dígitos abertos, mais legíveis */
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-text-size-adjust: 100%;
-}
-
-/* Tema Fogo: o contrário do gelo. Fundo de carvão com brilho de brasa,
-   folhas claras para leitura e acentos em vermelho suave. */
-:root[data-tema='fogo'] {
-  --neve: #1c0f10;
-  --superficie: #fff7f5;
-  --texto: #2d1718;
-  --texto-2: #6e4144;
-  --cobalto: #b03a3c;
-  --gelo: #eec3bf;
-  --gelo-suave: #f4dbd8;
-  --gelo-claro: #f6e3e0;
-  --pinho: #b03a3c;
-  --caixa: #b98a88;
-
-  --sobre-fundo: #fbe9e7;
-  --sobre-fundo-2: #dcb6b4;
-  --acento-fundo: #ff948d;
-  --foco: #ff948d;
-  --trilho-fundo: rgb(255 255 255 / 0.14);
-  --filete: rgb(238 195 191 / 0.4);
-  --borda-hover: #e09a96;
-  --pressionado: #fdeeec;
-  --dobra-a: #ffeceb;
-  --dobra-b: #e8908b;
-  --seta: #a67b7a;
-  --texto-concluido: #5c3335;
-  --sombra: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px -8px rgb(214 72 72 / 0.32);
-  --brilho-fundo: radial-gradient(120% 60% at 50% 115%, rgb(214 72 72 / 0.2), transparent 65%);
-
-  color-scheme: dark;
 }
 
 *,
@@ -89,10 +60,8 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--brilho-fundo), var(--neve);
-  background-attachment: fixed;
+  background: var(--neve);
   overflow-x: clip;
-  transition: background-color 0.2s ease;
 }
 
 h1,
