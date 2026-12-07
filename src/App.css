@@ -723,10 +723,14 @@
 
 /* Só na tela inicial e só em telas largas; mês e semana mantêm a coluna de leitura de 640 px.
    A partir de 1200 px cada cartão tem largura suficiente para os títulos sem partir palavras
-   (a mais longa é "observabilidade"). Abaixo disso, a lista continua em uma coluna. */
+   (a mais longa é "observabilidade"). Abaixo disso, a lista continua em uma coluna.
+   A grade cresce com a tela (até 1960 px) e as duas linhas ocupam a altura visível. */
 @media (min-width: 1200px) {
   .principal--inicio {
-    max-width: calc(1280px + 2 * var(--margem));
+    --lateral-desktop: clamp(16px, calc(5vw - 40px), 64px);
+    max-width: calc(1960px + 2 * var(--lateral-desktop));
+    padding-left: var(--lateral-desktop);
+    padding-right: var(--lateral-desktop);
   }
 
   /* Cabeçalho continua com a largura de leitura, com o pinheiro junto do título. */
@@ -736,24 +740,31 @@
 
   .principal--inicio .lista-meses {
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 12px;
+    gap: clamp(12px, 0.9vw, 18px);
   }
 
-  /* Cartões da mesma linha com a mesma altura; o ícone fica sempre na base. */
+  /* Cartões da mesma linha com a mesma altura; as duas linhas preenchem a altura
+     que sobra abaixo do cabeçalho (sem passar de 340 px nem ficar menor que 160 px). */
   .principal--inicio .lista-meses > li {
     display: flex;
+    min-height: clamp(160px, calc((100dvh - 340px) / 2), 340px);
   }
 
   .principal--inicio .card-mes {
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 14px 22px 14px 14px;
+    padding: clamp(14px, 1.1vw, 22px) clamp(22px, 1.8vw, 34px) clamp(14px, 1.1vw, 22px) clamp(14px, 1.1vw, 22px);
+  }
+
+  .principal--inicio .card-mes .rotulo-mono {
+    font-size: clamp(12px, 0.72vw, 14px);
   }
 
   .principal--inicio .card-mes-titulo {
-    font-size: 15px;
-    line-height: 1.25;
+    margin-top: clamp(6px, 0.45vw, 10px);
+    font-size: clamp(15px, 1.12vw, 22px);
+    line-height: 1.24;
     overflow-wrap: break-word;
     hyphens: manual;
   }
@@ -762,21 +773,23 @@
     flex-wrap: wrap;
     row-gap: 4px;
     margin-top: auto;
-    margin-right: -12px;
+    margin-right: calc(-1 * clamp(10px, 1vw, 16px));
     padding-top: 10px;
   }
 
   .principal--inicio .card-mes-contagem {
-    font-size: 12.5px;
+    font-size: clamp(12.5px, 0.8vw, 15px);
   }
 }
 
-@media (min-width: 1280px) {
-  .principal--inicio .card-mes {
-    padding-right: 26px;
+/* Telas grandes: ícones maiores, na mesma proporção (escala visual, sem mexer nos assets). */
+@media (min-width: 1600px) {
+  .principal--inicio .card-mes-icone {
+    height: 50px;
   }
 
-  .principal--inicio .card-mes-titulo {
-    font-size: 16px;
+  .principal--inicio .card-mes-icone > .icone-mes {
+    transform: scale(1.36);
+    transform-origin: left center;
   }
 }
