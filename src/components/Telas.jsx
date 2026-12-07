@@ -33,57 +33,32 @@ function AvisoArmazenamento({ disponivel }) {
   )
 }
 
-// Neve pousada sobre a borda de cima do cartão de progresso (só ali, para não repetir enfeite).
-function NeveAcumulada() {
-  return (
-    <svg className="neve-acumulada" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="neve-acumulada-sombra" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.45" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#eaf1f8" />
-        </linearGradient>
-      </defs>
-      <path
-        className="neve-acumulada-massa"
-        d="M0 22C4 22 6 14 14 13 20 12 22 6 32 6 42 6 44 11 52 11 60 11 64 3 76 3 88 3 90 10 100 10 108 10 112 6 120 6 130 6 132 12 142 12 152 12 156 2 170 2 184 2 186 10 196 10 204 10 208 6 216 6 226 6 228 11 238 11 248 11 250 5 262 5 274 5 276 12 286 13 294 14 296 20 300 22V24H0z"
-      />
-      <path
-        className="neve-acumulada-contorno"
-        d="M0 22C4 22 6 14 14 13 20 12 22 6 32 6 42 6 44 11 52 11 60 11 64 3 76 3 88 3 90 10 100 10 108 10 112 6 120 6 130 6 132 12 142 12 152 12 156 2 170 2 184 2 186 10 196 10 204 10 208 6 216 6 226 6 228 11 238 11 248 11 250 5 262 5 274 5 276 12 286 13 294 14 296 20 300 22"
-      />
-    </svg>
-  )
-}
-
 // ───────────────────────────── Início ─────────────────────────────
 
 export function TelaInicio({ concluidos, disponivel }) {
   const geral = progresso(TOPICOS, concluidos)
   return (
     <div className="tela tela-inicio">
-      <header className="cabecalho">
-        <div className="titulo-bloco">
-          <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
-            <span className="titulo-linha">Software Engineer</span> <span className="titulo-linha">Roadmap</span>
-          </h1>
-          <Ramo className="ramo" />
-        </div>
+      <header className="cabecalho papel">
+        <h1 className="titulo-app" id="titulo-tela" tabIndex={-1}>
+          <span className="titulo-linha">Software Engineer</span>{' '}
+          <span className="titulo-linha titulo-linha--ramo">
+            Roadmap
+            <Ramo className="ramo" />
+          </span>
+        </h1>
         <p className="subtitulo">Backend, Cloud e IA</p>
-      </header>
 
-      <section className="progresso-geral superficie" aria-labelledby="progresso-trilha">
-        <NeveAcumulada />
-        <div className="progresso-linha">
-          <h2 id="progresso-trilha" className="progresso-rotulo">
-            Progresso da trilha
-          </h2>
-          <span className="progresso-percentual">{geral.percentual}%</span>
+        <div className="progresso-geral">
+          <p className="progresso-linha">
+            <span>
+              {geral.feitos} de {geral.total} tópicos concluídos
+            </span>
+            <span className="progresso-percentual">{geral.percentual}%</span>
+          </p>
+          <BarraProgresso {...geral} rotulo="Progresso da trilha" />
         </div>
-        <BarraProgresso {...geral} rotulo="Progresso da trilha" />
-        <p className="progresso-detalhe">
-          {geral.feitos} de {geral.total} tópicos concluídos
-        </p>
-      </section>
+      </header>
 
       <nav aria-label="Meses da trilha">
         <ol className="lista-meses">
@@ -95,13 +70,20 @@ export function TelaInicio({ concluidos, disponivel }) {
                 <a className="card card-mes" href={linkMes(mes.numero)} data-mes={mes.numero}>
                   <span className="rotulo-mono">MÊS {mes.numero}</span>
                   <h2 className="card-mes-titulo">{mes.titulo}</h2>
-                  <span className="card-mes-icone">
-                    <IconeMes nome={mes.icone} />
+                  <span className="card-mes-rodape">
+                    <span className="card-mes-icone">
+                      <IconeMes nome={mes.icone} />
+                    </span>
+                    {p.feitos > 0 && !completo && (
+                      <span className="card-mes-contagem">
+                        {p.feitos} de {p.total} tópicos
+                      </span>
+                    )}
                   </span>
                   {completo ? (
                     <span className="selo-concluido">
                       <Check />
-                      <span className="sr-only">, mês concluído</span>
+                      <span className="sr-only">, Mês concluído</span>
                     </span>
                   ) : (
                     <span className="dobra" aria-hidden="true" />
@@ -126,7 +108,7 @@ export function TelaMes({ mesNumero, concluidos }) {
   return (
     <div className="tela tela-mes">
       <Voltar href={linkInicio()}>Todos os meses</Voltar>
-      <header className="cabecalho-secao">
+      <header className="cabecalho-secao papel">
         <p className="rotulo-mono">MÊS {mes.numero}</p>
         <h1 className="titulo-secao" id="titulo-tela" tabIndex={-1}>
           {mes.titulo}
@@ -189,7 +171,7 @@ export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, on
   return (
     <div className="tela tela-semana">
       <Voltar href={linkMes(mes.numero)}>Mês {mes.numero}</Voltar>
-      <header className="cabecalho-secao">
+      <header className="cabecalho-secao papel">
         <p className="rotulo-mono">
           Mês {mes.numero} / Semana {semana.numero}
         </p>

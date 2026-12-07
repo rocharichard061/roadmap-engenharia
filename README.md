@@ -37,8 +37,9 @@ semanas ou tópicos que você já marcou, porque o progresso salvo usa esses IDs
 ## Visual e movimento
 
 - Paleta "caderno de engenharia na neve", com ramo de pinheiro e flocos caindo. As cores ficam em tokens CSS em `src/index.css`.
-- Space Grotesk nos títulos, Inter (com tamanho óptico) no corpo e IBM Plex Mono nos rótulos, com fontes de sistema como reserva.
-- Neve em três planos (fundo desfocado, meio e cristais girando na frente), neve acumulada sobre o cartão de progresso e geada suave nos cantos do fundo.
+- Inter (com tamanho óptico) em títulos e corpo e IBM Plex Mono nos rótulos, com fontes de sistema como reserva.
+- Papel branco-neve com grão finíssimo e estático (`src/assets/textura/papel.svg`, ~3,5% de opacidade); os cabeçalhos usam o mesmo papel, então a neve nunca cruza título, subtítulo ou contagens.
+- Cartões mensais mostram a contagem do mês iniciado na linha do ícone e um ✓ no canto quando o mês é concluído.
 - Ícones de marca: SVGs do [Devicon](https://devicon.dev/) (MIT) em `src/assets/icones/`, com o `viewBox`
   recortado ao desenho para alinhar à margem do título. Conceitos (System Design, RAG, agentes) usam ícones lineares próprios.
 - Neve em GSAP: camada decorativa (`aria-hidden`, sem receber toques), queda e deriva em elementos diferentes do

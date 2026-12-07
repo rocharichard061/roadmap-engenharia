@@ -36,7 +36,7 @@
   background: #9bb3cb;
 }
 
-/* Plano do fundo: borda suave, como se estivesse fora de foco. */
+/* Camada do fundo: borda suave, como se estivesse fora de foco. */
 .neve-camada[data-camada='0'] .floco-ponto {
   background: radial-gradient(circle, #9bb3cb 38%, rgb(155 179 203 / 0) 72%);
 }
@@ -48,27 +48,43 @@
 .floco-cristal {
   display: block;
   fill: none;
-  stroke: #86a1bc;
-  stroke-width: 1.15;
+  stroke: #7d9ab7;
+  stroke-width: 1;
   stroke-linecap: round;
   transform-origin: 50% 50%;
 }
 
-/* Cristais da frente: maiores e um pouco mais definidos. */
-.neve-camada[data-camada='2'] .floco-cristal {
-  stroke: #7d9ab7;
-  stroke-width: 0.95;
+/* Fundo de papel branco-neve: grão finíssimo e estático, fora da camada que faz parallax. */
+.neve {
+  background: var(--neve);
 }
 
-/* Fundo de inverno: o branco-neve esfria um pouco até a base, com geada nos cantos.
-   Fica na camada fixa da neve, então não rola junto com o conteúdo. */
-.neve {
-  background:
-    radial-gradient(55% 32% at 0% 0%, rgb(197 213 228 / 0.42), transparent 72%),
-    radial-gradient(45% 26% at 100% 4%, rgb(197 213 228 / 0.28), transparent 70%),
-    radial-gradient(60% 34% at 100% 100%, rgb(197 213 228 / 0.45), transparent 72%),
-    radial-gradient(50% 28% at 0% 100%, rgb(197 213 228 / 0.3), transparent 70%),
-    linear-gradient(to bottom, #f6f9fc 0%, #eef4fa 100%);
+.neve::before,
+.papel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('./assets/textura/papel.svg') repeat;
+  background-attachment: fixed;
+  opacity: var(--grao);
+  pointer-events: none;
+}
+
+.neve::before {
+  z-index: 0;
+}
+
+/* Blocos de texto sobre o fundo (cabeçalhos) usam o mesmo papel com o grão alinhado:
+   os flocos passam por trás deles e nunca cruzam título, subtítulo ou contagens. */
+.papel {
+  position: relative;
+  isolation: isolate;
+  margin-left: calc(-1 * var(--margem));
+  margin-right: calc(-1 * var(--margem));
+  padding-left: var(--margem);
+  padding-right: var(--margem);
+  background: var(--neve);
 }
 
 /* ───────────── Estrutura ───────────── */
@@ -105,7 +121,7 @@
   outline: none;
 }
 
-/* Superfície branca com borda de gelo e filete interno quase imperceptível. */
+/* Superfície branca: um único contorno de 1 px, cantos de 16 px e sombra curta. */
 .superficie,
 .card {
   position: relative;
@@ -115,48 +131,30 @@
   box-shadow: var(--sombra);
 }
 
-.superficie::after,
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgb(197 213 228 / 0.32);
-  border-radius: calc(var(--raio) - 3px);
-  pointer-events: none;
-}
-
-.superficie::after,
-.card::after {
-  border-color: var(--filete);
-}
-
 .rotulo-mono {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   line-height: 1.3;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--cobalto);
 }
 
 /* ───────────── Cabeçalho ───────────── */
 
 .cabecalho {
-  --tamanho-titulo: clamp(22px, 7.4vw, 40px);
-  padding: calc(28px + env(safe-area-inset-top)) 0 20px;
+  --tamanho-titulo: clamp(22px, 7.2vw, 38px);
+  padding-top: calc(28px + env(safe-area-inset-top));
+  padding-bottom: 22px;
   color: var(--sobre-fundo);
-}
-
-.titulo-bloco {
-  position: relative;
 }
 
 .titulo-app {
   font-family: var(--fonte-titulo);
   font-size: var(--tamanho-titulo);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -165,52 +163,31 @@
   display: block;
 }
 
-/* O ramo fica ao lado de "ROADMAP" (linha curta), sem tirar espaço da primeira linha. */
+/* Segunda linha: "ROADMAP" e o ramo dividem a linha, com espaço reservado para o ramo. */
+.titulo-linha--ramo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .ramo {
-  position: absolute;
-  top: calc(var(--tamanho-titulo) * 0.98);
-  right: -4px;
-  width: clamp(58px, 22vw, 112px);
+  flex: none;
+  width: clamp(56px, 17vw, 84px);
   height: auto;
+  margin-right: -4px;
 }
 
 .subtitulo {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 16px;
   font-weight: 500;
   color: var(--sobre-fundo-2);
 }
 
-/* ───────────── Progresso ───────────── */
-
+/* Progresso integrado ao cabeçalho: uma linha de texto e uma barra fina. */
 .progresso-geral {
-  margin-top: 10px;
-  padding: 18px 18px 16px;
-}
-
-/* Neve acumulada: cobre a borda superior do cartão como neve num parapeito. */
-.neve-acumulada {
-  position: absolute;
-  top: -14px;
-  left: 6px;
-  right: 6px;
-  z-index: 2;
-  width: calc(100% - 12px);
-  height: 20px;
-  overflow: visible;
-  pointer-events: none;
-  filter: drop-shadow(0 1px 1px rgb(40 83 199 / 0.06));
-}
-
-.neve-acumulada-massa {
-  fill: url(#neve-acumulada-sombra);
-}
-
-.neve-acumulada-contorno {
-  fill: none;
-  stroke: #d3e0ec;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
+  margin-top: 20px;
 }
 
 .progresso-linha {
@@ -218,34 +195,20 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
-}
-
-.progresso-rotulo {
-  font-family: var(--fonte-titulo);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--sobre-fundo-2);
+  font-variant-numeric: tabular-nums;
 }
 
 .progresso-percentual {
-  font-family: var(--fonte-titulo);
-  font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--pinho);
-  font-variant-numeric: tabular-nums;
-}
-
-.progresso-detalhe {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--texto-2);
-  font-variant-numeric: tabular-nums;
 }
 
 .barra {
   position: relative;
-  height: 6px;
+  height: 4px;
   overflow: hidden;
   border-radius: 999px;
   background: var(--gelo-claro);
@@ -265,12 +228,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
-  margin-top: 20px;
 }
 
 .card {
   display: block;
-  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
   touch-action: manipulation;
 }
 
@@ -289,7 +251,7 @@
 }
 
 .card-mes {
-  padding: 16px 44px 16px 18px;
+  padding: 16px 40px 16px 18px;
   overflow: hidden;
 }
 
@@ -298,16 +260,27 @@
   font-family: var(--fonte-titulo);
   font-size: 20px;
   font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
   overflow-wrap: anywhere;
+}
+
+/* Linha do ícone: símbolo à esquerda; contagem do mês iniciado à direita. */
+.card-mes-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  margin-right: -22px; /* usa a largura toda; a dobra fica só no canto de cima */
 }
 
 .card-mes-icone {
   display: flex;
+  flex: none;
   align-items: center;
-  height: 32px;
-  margin-top: 10px;
+  min-width: 36px;
+  height: 36px;
   color: var(--cobalto);
 }
 
@@ -316,13 +289,21 @@
   flex: none;
 }
 
-/* Dobra de papel azul-gelo no canto superior direito. */
+.card-mes-contagem {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pinho);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Dobra de papel pequena, de branco para azul-gelo, no canto superior direito. */
 .dobra {
   position: absolute;
   top: 0;
   right: 0;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .dobra::before,
@@ -340,19 +321,19 @@
 
 /* aba da dobra */
 .dobra::after {
-  background: linear-gradient(225deg, var(--dobra-a) 0%, var(--dobra-b) 100%);
-  border-bottom-left-radius: 4px;
+  background: linear-gradient(225deg, #ffffff 0%, #d7e4ef 100%);
+  border-bottom-left-radius: 3px;
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
 
 .selo-concluido {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--pinho);
   color: #fff;
@@ -379,7 +360,8 @@
 }
 
 .cabecalho-secao {
-  padding: 12px 0 20px;
+  padding-top: 12px;
+  padding-bottom: 20px;
   color: var(--sobre-fundo);
 }
 
@@ -395,10 +377,10 @@
 .titulo-secao {
   margin-top: 6px;
   font-family: var(--fonte-titulo);
-  font-size: clamp(25px, 7.2vw, 32px);
-  font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.025em;
+  font-size: clamp(24px, 7vw, 30px);
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -432,10 +414,10 @@
 .card-semana-titulo {
   margin-top: 4px;
   font-family: var(--fonte-titulo);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
   overflow-wrap: anywhere;
 }
 
@@ -618,6 +600,10 @@
 @media (min-width: 640px) {
   .cabecalho {
     padding-top: 48px;
+  }
+
+  .titulo-app {
+    letter-spacing: -0.018em;
   }
 
   .voltar {

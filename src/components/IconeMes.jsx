@@ -9,13 +9,15 @@ import aws from '../assets/icones/amazonwebservices-original-wordmark.svg'
 import python from '../assets/icones/python-original.svg'
 
 // viewBox recortado ao desenho (alinha à margem esquerda); largura e altura ajustadas para peso visual semelhante (tamanho óptico).
+// Cada símbolo ocupa uma área de ~36 × 36 px; o tamanho dentro dela foi ajustado pelo peso visual
+// (a xícara do Java, mais estreita, recebe a altura toda; marcas largas como Docker e AWS ficam mais baixas).
 const MARCAS = {
-  java: { src: java, largura: 24, altura: 32 },
-  spring: { src: spring, largura: 28, altura: 28 },
-  postgresql: { src: postgresql, largura: 30, altura: 31 },
-  docker: { src: docker, largura: 42, altura: 24 },
-  aws: { src: aws, largura: 43, altura: 26 },
-  python: { src: python, largura: 27, altura: 30 },
+  java: { src: java, largura: 27, altura: 36 },
+  spring: { src: spring, largura: 31, altura: 31 },
+  postgresql: { src: postgresql, largura: 33, altura: 34 },
+  docker: { src: docker, largura: 44, altura: 25 },
+  aws: { src: aws, largura: 42, altura: 25 },
+  python: { src: python, largura: 30, altura: 33 },
 }
 
 const CONCEITOS = {
@@ -77,8 +79,8 @@ export default function IconeMes({ nome }) {
   return (
     <svg
       className="icone-mes icone-mes--linear"
-      width="32"
-      height="32"
+      width="34"
+      height="34"
       viewBox="0 0 32 32"
       fill="none"
       stroke="currentColor"
