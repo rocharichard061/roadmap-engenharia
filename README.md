@@ -42,7 +42,7 @@ na ordem de estudo, então o número exibido nem sempre coincide com o id.
 - Inter (pesos 400–800, com tamanho óptico) em títulos e corpo, com títulos em preto (#111) e peso 800, e IBM Plex Mono nos rótulos; fontes de sistema como reserva.
 - Pinheiro nevado no cabeçalho (`src/assets/decoracao/pinheiro-nevado.webp`, 113 × 156 px com transparência), recortado da ilustração original sem perder ponta, laterais ou tronco.
 - Na tela de semana, "Semana anterior" e "Próxima semana" ficam logo abaixo dos tópicos e seguem a ordem real da trilha, atravessando meses.
-- Fundo de papel azul-gelo com textura (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover`. Os cartões são brancos para manter a leitura, e a neve é branca com sombra leve.
+- Fundo em aquarela azul (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover` centralizado: preenche a tela inteira em qualquer rolagem. Os cartões são brancos, e o texto que fica direto sobre o fundo usa tons escurecidos com contraste ≥ 4,5:1 até nas manchas mais escuras.
 - Uma máscara tira os flocos da faixa ocupada pelos cabeçalhos, então a neve nunca cruza título, subtítulo ou contagens.
 - Cartões mensais mostram a contagem do mês iniciado na linha do ícone e um ✓ no canto quando o mês é concluído.
 - Ícones de marca: SVGs do [Devicon](https://devicon.dev/) (MIT) em `src/assets/icones/`, com o `viewBox`
