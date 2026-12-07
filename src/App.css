@@ -33,60 +33,37 @@
 .floco-ponto {
   display: block;
   border-radius: 50%;
-  background: #9bb3cb;
+  background: #ffffff;
+  box-shadow: 0 0 3px rgb(52 104 156 / 0.35);
 }
 
 /* Camada do fundo: borda suave, como se estivesse fora de foco. */
 .neve-camada[data-camada='0'] .floco-ponto {
-  background: radial-gradient(circle, #9bb3cb 38%, rgb(155 179 203 / 0) 72%);
-}
-
-.neve-camada[data-camada='1'] .floco-ponto {
-  background: #8aa5c0;
+  background: radial-gradient(circle, #ffffff 42%, rgb(255 255 255 / 0) 74%);
+  box-shadow: none;
 }
 
 .floco-cristal {
   display: block;
   fill: none;
-  stroke: #7d9ab7;
-  stroke-width: 1;
+  stroke: #ffffff;
+  stroke-width: 1.2;
   stroke-linecap: round;
   transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 1px rgb(52 104 156 / 0.5));
 }
 
-/* Fundo: paisagem de inverno em aquarela, fixa atrás de tudo (não rola nem faz parallax).
-   O título fica sobre o céu branco do topo; o lago aparece sempre na base da tela. */
+/* Fundo oficial: papel azul-gelo com textura, fixo atrás de tudo (não rola nem faz parallax). */
 .fundo-inverno {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-color: #fbf9f7; /* cor do papel da aquarela, enquanto a imagem carrega */
+  background-color: var(--neve); /* mesma cor do papel, enquanto a imagem carrega */
   background-image: url('/images/winter-background.webp');
   background-size: cover;
   background-position: center bottom;
   background-repeat: no-repeat;
   pointer-events: none;
-}
-
-/* Em telas mais largas que a imagem (desktop, tablet deitado), o cover mostra só a parte
-   do lago. Um véu na cor do papel da aquarela recria o céu branco atrás do título. */
-.fundo-inverno::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  display: none;
-  background: linear-gradient(
-    to bottom,
-    rgb(251 249 247 / 0.94) 0%,
-    rgb(251 249 247 / 0.8) 26%,
-    rgb(251 249 247 / 0) 55%
-  );
-}
-
-@media (min-aspect-ratio: 3 / 4) {
-  .fundo-inverno::after {
-    display: block;
-  }
 }
 
 /* A neve passa por trás do texto dos cabeçalhos: a faixa da tela ocupada por eles
@@ -363,6 +340,7 @@
   color: var(--acento-fundo);
 }
 
+.cabecalho .barra,
 .cabecalho-secao .barra {
   background: var(--trilho-fundo);
 }

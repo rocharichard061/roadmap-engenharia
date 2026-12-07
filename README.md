@@ -40,7 +40,7 @@ na ordem de estudo, então o número exibido nem sempre coincide com o id.
 
 - Paleta "caderno de engenharia na neve", com ramo de pinheiro e flocos caindo. As cores ficam em tokens CSS em `src/index.css`.
 - Inter (com tamanho óptico) em títulos e corpo e IBM Plex Mono nos rótulos, com fontes de sistema como reserva.
-- Fundo em aquarela de inverno (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover` ancorado embaixo: o título fica no céu branco e o lago aparece na base da tela. Os cartões são brancos para manter a leitura.
+- Fundo de papel azul-gelo com textura (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover`. Os cartões são brancos para manter a leitura, e a neve é branca com sombra leve.
 - Uma máscara tira os flocos da faixa ocupada pelos cabeçalhos, então a neve nunca cruza título, subtítulo ou contagens.
 - Cartões mensais mostram a contagem do mês iniciado na linha do ícone e um ✓ no canto quando o mês é concluído.
 - Ícones de marca: SVGs do [Devicon](https://devicon.dev/) (MIT) em `src/assets/icones/`, com o `viewBox`

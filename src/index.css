@@ -1,7 +1,7 @@
 /* Tokens — caderno de engenharia na neve */
 
 :root {
-  --neve: #f6f9fc; /* fundo */
+  --neve: #c9e9fb; /* fundo: cor do papel azul (public/images/winter-background.webp) */
   --superficie: #ffffff;
   --texto: #172638; /* grafite azulado */
   --texto-2: #506477;
@@ -15,10 +15,10 @@
 
   /* Papéis derivados */
   --sobre-fundo: var(--texto); /* texto direto sobre o fundo */
-  --sobre-fundo-2: var(--texto-2);
+  --sobre-fundo-2: #405567; /* secundário sobre o papel azul (6:1) */
   --acento-fundo: var(--cobalto); /* links e rótulos sobre o fundo */
   --foco: var(--cobalto); /* anel de foco desenhado sobre o fundo */
-  --trilho-fundo: var(--gelo-claro);
+  --trilho-fundo: rgb(255 255 255 / 0.72);
   --filete: rgb(197 213 228 / 0.32);
   --borda-hover: #9fb8d1;
   --pressionado: #f2f6fa;
