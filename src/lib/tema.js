@@ -1,4 +1,4 @@
-// Tema visual: "claro" (padrão, aquarela azul) ou "escuro" (Dark Space, céu estrelado).
+// Tema visual: "escuro" (padrão, Dark Space com céu estrelado) ou "claro" (aquarela azul com neve).
 // O index.html aplica o tema salvo no <html data-tema> antes do React renderizar,
 // para não piscar o tema errado; aqui ficam a leitura, a gravação e a aplicação na troca.
 
@@ -11,9 +11,9 @@ export function lerTema() {
   if (TEMAS.includes(noDocumento)) return noDocumento
   try {
     const salvo = window.localStorage.getItem(CHAVE_TEMA)
-    return TEMAS.includes(salvo) ? salvo : 'claro'
+    return TEMAS.includes(salvo) ? salvo : 'escuro'
   } catch {
-    return 'claro'
+    return 'escuro'
   }
 }
 

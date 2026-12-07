@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Software Engineer Roadmap: 14 meses de Java backend, Cloud e IA, com tópicos marcáveis por semana." />
-    <meta name="theme-color" content="#b2e3f7" />
+    <meta name="theme-color" content="#050608" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,13 +14,15 @@
     />
     <title>Software Engineer Roadmap</title>
     <script>
-      // Aplica o tema salvo antes do React renderizar, para não piscar o tema errado.
-      try {
-        if (localStorage.getItem('software-engineer-roadmap:tema') === 'escuro') {
-          document.documentElement.dataset.tema = 'escuro'
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#050608')
-        }
-      } catch (e) {}
+      // Dark Space é o padrão; aplica o tema salvo antes do React renderizar, para não piscar.
+      ;(function () {
+        var tema = 'escuro'
+        try {
+          if (localStorage.getItem('software-engineer-roadmap:tema') === 'claro') tema = 'claro'
+        } catch (e) {}
+        document.documentElement.dataset.tema = tema
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', tema === 'claro' ? '#b2e3f7' : '#050608')
+      })()
     </script>
   </head>
   <body>

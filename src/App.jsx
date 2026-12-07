@@ -115,7 +115,7 @@ export default function App() {
   return (
     <>
       <div className="fundo-inverno" aria-hidden="true" />
-      <Neve />
+      <Neve tema={tema} />
       <a
         className="pular"
         href="#conteudo"

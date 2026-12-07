@@ -82,17 +82,40 @@
   opacity: 1;
 }
 
-/* No escuro, flocos brancos um pouco mais discretos e sem a sombra azul do tema claro. */
-:root[data-tema='escuro'] .neve-camada {
-  opacity: 0.8;
+/* Dark Space: estrelas que cintilam (sem neve) e uma estrela cadente ocasional. */
+.estrela-ponto {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 30%, #cfe0ff 55%, rgb(207 224 255 / 0) 75%);
+  box-shadow: 0 0 4px 1px rgb(180 205 255 / 0.55);
 }
 
-:root[data-tema='escuro'] .floco-ponto {
-  box-shadow: none;
+.neve-camada[data-camada='0'] .estrela-ponto {
+  box-shadow: 0 0 3px rgb(180 205 255 / 0.4);
 }
 
-:root[data-tema='escuro'] .floco-cristal {
-  filter: none;
+.estrela-cadente {
+  position: absolute;
+  top: 20%;
+  left: 70%;
+  width: 0;
+  height: 0;
+}
+
+.estrela-cadente-rastro {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 90px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #ffffff, rgb(170 200 255 / 0.6) 30%, rgb(170 200 255 / 0));
+  box-shadow: 0 0 6px rgb(200 220 255 / 0.7);
+  opacity: 0;
+  transform-origin: left center;
+  rotate: -25deg; /* aponta para o canto de cima à direita, de onde vem */
+  will-change: transform, opacity;
 }
 
 /* A marca da AWS tem texto escuro: no tema escuro ganha uma pequena base clara. */

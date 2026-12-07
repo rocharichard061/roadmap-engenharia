@@ -1,7 +1,9 @@
 import { memo, useEffect, useRef, useState } from 'react'
 import { gsap, useGSAP, SEM_MOVIMENTO, prefereMenosMovimento } from '../lib/movimento.js'
 
-// Camada decorativa de neve. Fica fora da árvore de acessibilidade e não recebe toques.
+// Camada decorativa de partículas. Fica fora da árvore de acessibilidade e não recebe toques.
+// Tema claro: neve caindo. Tema escuro (Dark Space): estrelas que cintilam e sobem devagar,
+// como poeira cósmica, e uma estrela cadente de vez em quando. Nunca há neve no escuro.
 // Duas camadas de profundidade (fundo e frente), cada uma com parallax próprio.
 // A paisagem de fundo fica em outra camada (.fundo-inverno) e não se move.
 // Estrutura de transformações (cada uma em um elemento diferente):
@@ -104,11 +106,36 @@ function useFaixaSemNeve(raiz) {
   }, [raiz])
 }
 
-function Neve() {
+// Ajustes do modo espaço: estrelas pequenas, subida lenta e cintilação.
+const ESPACO = {
+  tamanho: [[1.5, 2.4], [2.4, 3.4]],
+  duracao: [[60, 85], [45, 65]],
+  deriva: [4, 10],
+  cintilar: [1.2, 3.6],
+}
+
+function adaptarParaEspaco(flocos) {
+  return flocos.map((f) => ({
+    ...f,
+    cristal: false,
+    tamanho: aleatorio(...ESPACO.tamanho[f.camada]),
+    duracao: aleatorio(...ESPACO.duracao[f.camada]),
+    deriva: aleatorio(...ESPACO.deriva) * Math.sign(f.deriva || 1),
+    duracaoDeriva: aleatorio(6, 10),
+    cintilar: aleatorio(...ESPACO.cintilar),
+  }))
+}
+
+function Neve({ tema = 'claro' }) {
   const raiz = useRef(null)
   const reduzir = usePrefereMenosMovimento()
   useFaixaSemNeve(raiz)
-  const [flocos] = useState(() => gerarFlocos(window.innerWidth < 640 ? NO_CELULAR : NO_DESKTOP, window.innerWidth))
+  const espaco = tema === 'escuro'
+  const [base] = useState(() => gerarFlocos(window.innerWidth < 640 ? NO_CELULAR : NO_DESKTOP, window.innerWidth))
+  const [estrelas] = useState(() => adaptarParaEspaco(base))
+  const flocos = espaco ? estrelas : base
+  // posição inicial na tela: a neve desce (de cima para baixo), as estrelas sobem
+  const posicaoInicial = (f) => (espaco ? 100 - f.fase * 104 : f.fase * 104 - 4)
 
   useGSAP(
     () => {
@@ -117,7 +144,8 @@ function Neve() {
 
       raiz.current.querySelectorAll('.floco-queda').forEach((el) => {
         const f = flocos[Number(el.dataset.floco)]
-        const queda = gsap.fromTo(el, { y: 0, yPercent: -4 }, { y: 0, yPercent: 100, duration: f.duracao, ease: 'none', repeat: -1 })
+        const [de, ate] = espaco ? [100, -4] : [-4, 100]
+        const queda = gsap.fromTo(el, { y: 0, yPercent: de }, { y: 0, yPercent: ate, duration: f.duracao, ease: 'none', repeat: -1 })
         queda.progress(f.fase)
         const deriva = gsap.fromTo(
           el.firstElementChild,
@@ -126,6 +154,15 @@ function Neve() {
         )
         deriva.progress(f.faseDeriva)
         animacoes.push(queda, deriva)
+        if (espaco) {
+          const brilho = gsap.fromTo(
+            el.firstElementChild.firstElementChild,
+            { opacity: 1 },
+            { opacity: 0.25, duration: f.cintilar, ease: 'sine.inOut', yoyo: true, repeat: -1 },
+          )
+          brilho.progress(f.faseDeriva)
+          animacoes.push(brilho)
+        }
         if (f.cristal) {
           const giro = gsap.to(el.firstElementChild.firstElementChild, {
             rotation: f.giro > 0 ? 360 : -360,
@@ -138,6 +175,22 @@ function Neve() {
         }
       })
 
+      // Estrela cadente ocasional (só no espaço): o invólucro é reposicionado a cada passagem,
+      // e o rastro anima numa trajetória fixa em diagonal.
+      const cadente = raiz.current.querySelector('.estrela-cadente')
+      if (espaco && cadente) {
+        const rastro = cadente.firstElementChild
+        const posicionar = () => {
+          cadente.style.left = `${aleatorio(45, 95)}%`
+          cadente.style.top = `${aleatorio(6, 45)}%`
+        }
+        const passagem = gsap
+          .timeline({ repeat: -1, repeatDelay: aleatorio(7, 11), delay: aleatorio(2, 5), onStart: posicionar, onRepeat: posicionar })
+          .fromTo(rastro, { x: 0, y: 0, opacity: 0 }, { x: -150, y: 70, opacity: 1, duration: 0.45, ease: 'power1.in' })
+          .to(rastro, { x: -280, y: 130, opacity: 0, duration: 0.5, ease: 'power1.out' })
+        animacoes.push(passagem)
+      }
+
       // Parallax leve: quanto mais perto o plano, maior o deslocamento.
       raiz.current.querySelectorAll('.neve-camada').forEach((camada) => {
         const fator = PLANOS[Number(camada.dataset.camada)].parallax
@@ -149,11 +202,11 @@ function Neve() {
       document.addEventListener('visibilitychange', aoMudarVisibilidade)
       return () => document.removeEventListener('visibilitychange', aoMudarVisibilidade)
     },
-    { scope: raiz, dependencies: [reduzir], revertOnUpdate: true },
+    { scope: raiz, dependencies: [reduzir, espaco], revertOnUpdate: true },
   )
 
   return (
-    <div className="neve" ref={raiz} aria-hidden="true" data-estatica={reduzir || undefined}>
+    <div className="neve" ref={raiz} aria-hidden="true" data-modo={espaco ? 'espaco' : 'neve'} data-estatica={reduzir || undefined}>
       {PLANOS.map((_, camada) => (
         <div key={camada} className="neve-camada" data-camada={camada}>
           {flocos
@@ -163,10 +216,12 @@ function Neve() {
                 key={f.id}
                 className="floco-queda"
                 data-floco={f.id}
-                style={{ left: `${f.x}px`, transform: `translateY(${f.fase * 104 - 4}%)` }}
+                style={{ left: `${f.x}px`, transform: `translateY(${posicaoInicial(f)}%)` }}
               >
                 <div className="floco-deriva" style={{ opacity: f.opacidade }}>
-                  {f.cristal ? (
+                  {espaco ? (
+                    <span className="estrela-ponto" style={{ width: f.tamanho, height: f.tamanho }} />
+                  ) : f.cristal ? (
                     <Cristal tamanho={f.tamanho} />
                   ) : (
                     <span className="floco-ponto" style={{ width: f.tamanho, height: f.tamanho }} />
@@ -174,11 +229,16 @@ function Neve() {
                 </div>
               </div>
             ))}
+          {espaco && camada === 1 && (
+            <div className="estrela-cadente">
+              <span className="estrela-cadente-rastro" />
+            </div>
+          )}
         </div>
       ))}
     </div>
   )
 }
 
-// Sem props: marcar tópicos re-renderiza o App, mas nunca recria a neve.
+// Só depende do tema: marcar tópicos re-renderiza o App, mas nunca recria as partículas.
 export default memo(Neve)
