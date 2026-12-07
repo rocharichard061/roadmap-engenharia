@@ -82,6 +82,14 @@
   opacity: 1;
 }
 
+/* Desktop (telas largas na horizontal): céu em formato paisagem, sem recompressão,
+   para não esticar a versão vertical do celular. Celular e tablet em pé usam a vertical. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .fundo-inverno::before {
+    background-image: url('/images/space-background-desktop.webp');
+  }
+}
+
 /* Dark Space: estrelas que cintilam (sem neve) e uma estrela cadente ocasional. */
 .estrela-ponto {
   display: block;
