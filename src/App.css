@@ -129,7 +129,7 @@
 /* ───────────── Cabeçalho ───────────── */
 
 .cabecalho {
-  --tamanho-titulo: clamp(22px, 7.2vw, 38px);
+  --tamanho-titulo: clamp(22px, 7.4vw, 36px);
   padding-top: calc(28px + env(safe-area-inset-top));
   padding-bottom: 22px;
   color: var(--sobre-fundo);
@@ -138,37 +138,48 @@
 .titulo-app {
   font-family: var(--fonte-titulo);
   font-size: var(--tamanho-titulo);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.022em;
+  color: var(--titulo);
   text-transform: uppercase;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .titulo-linha {
   display: block;
 }
 
-/* Segunda linha: "ROADMAP" e o ramo dividem a linha, com espaço reservado para o ramo. */
+/* Segunda linha: "ROADMAP" e o pinheiro dividem a linha em grid; a árvore tem coluna própria
+   (12 px de distância mínima do texto). Ela alinha pelo topo de "ROADMAP" e desce no espaço
+   livre à direita do subtítulo, sem aumentar a distância entre as duas linhas do título. */
 .titulo-linha--ramo {
-  display: flex;
-  align-items: center;
+  --altura-pinheiro: clamp(36px, 11.3vw, 52px);
+  display: grid;
+  grid-template-columns: auto auto;
   justify-content: space-between;
-  gap: 12px;
+  align-items: start;
+  column-gap: 12px;
 }
 
-.ramo {
-  flex: none;
-  width: clamp(56px, 17vw, 84px);
-  height: auto;
-  margin-right: -4px;
+/* Pinheiro nevado: árvore inteira (ponta, laterais e tronco), 44 px no celular, até 52 px;
+   em telas estreitas reduz até ~36 px para dar folga ao título. */
+.pinheiro {
+  display: block;
+  width: auto;
+  height: var(--altura-pinheiro);
+  max-height: 52px;
+  object-fit: contain;
+  margin-top: -0.12em;
+  /* a altura extra da árvore não entra na altura da linha */
+  margin-bottom: calc(var(--tamanho-titulo) * 1.2 - var(--altura-pinheiro));
 }
 
 .subtitulo {
   margin-top: 8px;
   font-size: 16px;
-  font-weight: 500;
-  color: var(--sobre-fundo-2);
+  font-weight: 600;
+  color: var(--subtitulo);
 }
 
 /* Progresso integrado ao cabeçalho: uma linha de texto e uma barra fina. */
@@ -245,7 +256,8 @@
   margin-top: 6px;
   font-family: var(--fonte-titulo);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--titulo);
   line-height: 1.25;
   letter-spacing: -0.012em;
   overflow-wrap: anywhere;
@@ -335,8 +347,7 @@
   color: var(--sobre-fundo);
 }
 
-.cabecalho-secao .rotulo-mono,
-.vizinhas .rotulo-mono {
+.cabecalho-secao .rotulo-mono {
   color: var(--acento-fundo);
 }
 
@@ -348,10 +359,11 @@
 .titulo-secao {
   margin-top: 6px;
   font-family: var(--fonte-titulo);
-  font-size: clamp(24px, 7vw, 30px);
-  font-weight: 650;
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-size: clamp(23px, 7vw, 30px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--titulo);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -386,7 +398,8 @@
   margin-top: 4px;
   font-family: var(--fonte-titulo);
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--titulo);
   line-height: 1.3;
   letter-spacing: -0.008em;
   overflow-wrap: anywhere;
@@ -473,9 +486,10 @@
 
 .topico-texto {
   font-size: 16px;
-  font-weight: 450;
+  font-weight: 600;
   line-height: 24px;
   letter-spacing: -0.006em;
+  color: var(--topico);
   overflow-wrap: anywhere;
 }
 
@@ -510,50 +524,51 @@
 .pratica-texto {
   margin-top: 6px;
   font-size: 16px;
+  font-weight: 450;
   line-height: 1.55;
+  color: var(--texto-leitura);
 }
 
-/* ───────────── Semanas vizinhas ───────────── */
+/* ───────────── Semana anterior / próxima ───────────── */
 
-.vizinhas {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Logo abaixo dos tópicos: dois controles compactos; o "próxima" fica sempre à direita. */
+.navegacao-semanas {
+  display: flex;
+  justify-content: space-between;
   gap: 12px;
-  margin-top: 24px;
+  margin-top: 12px;
 }
 
-.vizinhas a {
-  display: grid;
-  align-content: start;
-  gap: 4px;
+.botao-navegacao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 44px;
-  padding: 10px 12px;
+  max-width: 48%;
+  padding: 8px 14px;
   border: 1px solid var(--gelo);
   border-radius: 12px;
-  background: var(--superficie);
+  background: rgb(255 255 255 / 0.92);
+  color: var(--titulo);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  touch-action: manipulation;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.vizinhas {
-  color: var(--sobre-fundo);
-}
-
-.vizinhas a:active {
-  border-color: var(--cobalto);
-}
-
-.vizinhas .rotulo-mono {
-  font-size: 12px;
-}
-
-.vizinha-proxima {
+.botao-navegacao--proxima {
+  margin-left: auto;
   text-align: right;
 }
 
-.vizinha-titulo {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+.botao-navegacao:hover {
+  border-color: var(--borda-hover);
+  background: #ffffff;
+}
+
+.botao-navegacao:active {
+  border-color: var(--cobalto);
 }
 
 /* ───────────── Aviso de armazenamento ───────────── */

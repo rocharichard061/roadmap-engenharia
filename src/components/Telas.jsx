@@ -1,4 +1,4 @@
-import Ramo from './Ramo.jsx'
+import pinheiro from '../assets/decoracao/pinheiro-nevado.webp'
 import IconeMes from './IconeMes.jsx'
 import BarraProgresso from './BarraProgresso.jsx'
 import { MESES, TOPICOS, obterMes, progresso, topicosDoMes } from '../data/roadmap.js'
@@ -44,7 +44,7 @@ export function TelaInicio({ concluidos, disponivel }) {
           <span className="titulo-linha">Software Engineer</span>{' '}
           <span className="titulo-linha titulo-linha--ramo">
             Roadmap
-            <Ramo className="ramo" />
+            <img className="pinheiro" src={pinheiro} alt="" aria-hidden="true" width="113" height="156" decoding="async" />
           </span>
         </h1>
         <p className="subtitulo">Backend, Cloud e IA</p>
@@ -149,6 +149,52 @@ export function TelaMes({ mesNumero, concluidos }) {
 
 // ───────────────────────────── Semana ─────────────────────────────
 
+const Seta = ({ direcao }) => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+    <path
+      d={direcao === 'esquerda' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+)
+
+const descrever = (s) => `Mês ${s.mesNumero}, semana ${s.numero}: ${s.titulo}`
+
+/** Anterior / próxima na ordem real da trilha (atravessa meses). Só navega; não altera progresso. */
+function NavegacaoSemanas({ anterior, proxima }) {
+  return (
+    <nav className="navegacao-semanas" aria-label="Navegar entre semanas">
+      {anterior && (
+        <a
+          className="botao-navegacao"
+          href={linkSemana(anterior.mesNumero, anterior.numero)}
+          aria-label={`Semana anterior — ${descrever(anterior)}`}
+        >
+          <Seta direcao="esquerda" />
+          Semana anterior
+        </a>
+      )}
+      {proxima ? (
+        <a
+          className="botao-navegacao botao-navegacao--proxima"
+          href={linkSemana(proxima.mesNumero, proxima.numero)}
+          aria-label={`Próxima semana — ${descrever(proxima)}`}
+        >
+          Próxima semana
+          <Seta direcao="direita" />
+        </a>
+      ) : (
+        <a className="botao-navegacao botao-navegacao--proxima" href={linkInicio()}>
+          Todos os meses
+        </a>
+      )}
+    </nav>
+  )
+}
+
 export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, onAlternar }) {
   const mes = obterMes(mesNumero)
   const indice = mes.semanas.findIndex((s) => s.numero === semanaNumero)
@@ -208,6 +254,8 @@ export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, on
         </ul>
       </section>
 
+      <NavegacaoSemanas anterior={anterior} proxima={proxima} />
+
       <div className="pratica superficie">
         <section aria-labelledby="desafio-titulo">
           <h2 id="desafio-titulo" className="pratica-titulo">
@@ -222,27 +270,6 @@ export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, on
           <p className="pratica-texto">{semana.criterio}</p>
         </section>
       </div>
-
-      <nav className="vizinhas" aria-label="Outras semanas">
-        {anterior ? (
-          <a href={linkSemana(anterior.mesNumero, anterior.numero)}>
-            <span className="rotulo-mono">
-              ← Mês {anterior.mesNumero} / Semana {anterior.numero}
-            </span>
-            <span className="vizinha-titulo">{anterior.titulo}</span>
-          </a>
-        ) : (
-          <span />
-        )}
-        {proxima && (
-          <a className="vizinha-proxima" href={linkSemana(proxima.mesNumero, proxima.numero)}>
-            <span className="rotulo-mono">
-              Mês {proxima.mesNumero} / Semana {proxima.numero} →
-            </span>
-            <span className="vizinha-titulo">{proxima.titulo}</span>
-          </a>
-        )}
-      </nav>
 
       <AvisoArmazenamento disponivel={disponivel} />
     </div>

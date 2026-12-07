@@ -39,7 +39,9 @@ na ordem de estudo, então o número exibido nem sempre coincide com o id.
 ## Visual e movimento
 
 - Paleta "caderno de engenharia na neve", com ramo de pinheiro e flocos caindo. As cores ficam em tokens CSS em `src/index.css`.
-- Inter (com tamanho óptico) em títulos e corpo e IBM Plex Mono nos rótulos, com fontes de sistema como reserva.
+- Inter (pesos 400–800, com tamanho óptico) em títulos e corpo, com títulos em preto (#111) e peso 800, e IBM Plex Mono nos rótulos; fontes de sistema como reserva.
+- Pinheiro nevado no cabeçalho (`src/assets/decoracao/pinheiro-nevado.webp`, 113 × 156 px com transparência), recortado da ilustração original sem perder ponta, laterais ou tronco.
+- Na tela de semana, "Semana anterior" e "Próxima semana" ficam logo abaixo dos tópicos e seguem a ordem real da trilha, atravessando meses.
 - Fundo de papel azul-gelo com textura (`public/images/winter-background.webp`), fixo atrás do conteúdo com `background-size: cover`. Os cartões são brancos para manter a leitura, e a neve é branca com sombra leve.
 - Uma máscara tira os flocos da faixa ocupada pelos cabeçalhos, então a neve nunca cruza título, subtítulo ou contagens.
 - Cartões mensais mostram a contagem do mês iniciado na linha do ícone e um ✓ no canto quando o mês é concluído.

@@ -3,7 +3,11 @@
 :root {
   --neve: #c9e9fb; /* fundo: cor do papel azul (public/images/winter-background.webp) */
   --superficie: #ffffff;
-  --texto: #172638; /* grafite azulado */
+  --texto: #111111;
+  --titulo: #111111; /* títulos (peso 700–800) */
+  --subtitulo: #202020;
+  --topico: #171717; /* tópicos marcáveis */
+  --texto-leitura: #1f2933; /* textos explicativos */ /* grafite azulado */
   --texto-2: #506477;
   --cobalto: #2853c7; /* interação e foco */
   --gelo: #cfdde8; /* bordas e divisórias */
@@ -25,7 +29,7 @@
   --dobra-a: #f4f8fc;
   --dobra-b: #d6e3f0;
   --seta: #7d93a8;
-  --texto-concluido: #3b5266;
+  --texto-concluido: #2e3a44;
 
   /* Inter em títulos e corpo (tamanho óptico automático); mono só nos rótulos. */
   --fonte-titulo: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
