@@ -1107,11 +1107,11 @@
 
 /* ───────────── Botão flutuante de Projetos ───────────── */
 
-/* Fixo no canto inferior esquerdo (respeita o notch e a barra do sistema). Não aparece nas
+/* Fixo no canto inferior direito (respeita o notch e a barra do sistema). Não aparece nas
    telas de Projetos. Cartão preto nos dois temas, como o ícone do app. */
 .botao-projetos {
   position: fixed;
-  left: max(16px, env(safe-area-inset-left));
+  right: max(16px, env(safe-area-inset-right));
   bottom: calc(16px + env(safe-area-inset-bottom));
   z-index: 20;
   display: flex;
@@ -1169,7 +1169,7 @@
 
 @media (min-width: 1024px) {
   .botao-projetos {
-    left: 24px;
+    right: 24px;
     bottom: 24px;
     width: 88px;
     height: 88px;

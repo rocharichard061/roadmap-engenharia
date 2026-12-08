@@ -1,6 +1,6 @@
 import { linkProjetos } from '../lib/rotas.js'
 
-// Atalho flutuante para os Projetos: fixo no canto inferior esquerdo, não rola com a página.
+// Atalho flutuante para os Projetos: fixo no canto inferior direito, não rola com a página.
 // Cartão preto com "Projetos" e uma pasta com </>; o texto visível é o nome acessível.
 export default function BotaoProjetos() {
   return (

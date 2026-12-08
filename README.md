@@ -37,7 +37,7 @@ nicho, intervalo de meses, ícone principal, stack (pares `[ícone, nome]`, com 
 - `#/projetos` lista os projetos; `#/projetos/1`…`4` mostra cada um no estilo de um README, com chips da stack,
   links para os meses do roadmap e "Projeto anterior"/"Próximo projeto".
 - Não têm checkboxes e não entram nos 168 tópicos, na barra de progresso nem no `localStorage`.
-- Botão flutuante "Projetos" (`src/components/BotaoProjetos.jsx`), fixo no canto inferior esquerdo em todas as telas menos as de Projetos; as telas reservam espaço no fim para ele não cobrir o último conteúdo.
+- Botão flutuante "Projetos" (`src/components/BotaoProjetos.jsx`), fixo no canto inferior direito em todas as telas menos as de Projetos; as telas reservam espaço no fim para ele não cobrir o último conteúdo.
 
 ## Progresso
 
