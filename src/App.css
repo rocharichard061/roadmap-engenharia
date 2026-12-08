@@ -68,12 +68,13 @@
   pointer-events: none;
 }
 
-/* Dark Space: o céu estrelado fica numa subcamada da mesma camada fixa e aparece por opacidade. */
+/* Tema escuro: textura de lousa preta com vinheta, numa subcamada da mesma camada fixa,
+   que aparece por opacidade. Versão em pé (1440 × 2560) no celular e 4K paisagem no desktop. */
 .fundo-inverno::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #050608 url('/images/space-background.webp') center / cover no-repeat;
+  background: #121212 url('/images/dark-background.webp') center / cover no-repeat;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -82,11 +83,11 @@
   opacity: 1;
 }
 
-/* Desktop (telas largas na horizontal): céu em formato paisagem, sem recompressão,
-   para não esticar a versão vertical do celular. Celular e tablet em pé usam a vertical. */
+/* Desktop (telas largas na horizontal): textura em 4K paisagem (3840 × 2560).
+   Celular e tablet em pé usam a versão vertical. */
 @media (min-width: 1024px) and (orientation: landscape) {
   .fundo-inverno::before {
-    background-image: url('/images/space-background-desktop.webp');
+    background-image: url('/images/dark-background-desktop.webp');
   }
 }
 
