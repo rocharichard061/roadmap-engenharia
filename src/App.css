@@ -955,7 +955,7 @@
 
 /* ───────────── Brilho nos títulos ───────────── */
 
-/* Uma faixa de luz atravessa os títulos devagar, da esquerda para a direita, e some.
+/* Uma faixa de luz atravessa os títulos devagar, da esquerda para a direita, e volta logo.
    O texto é preenchido por um gradiente (cor do título → acento → cor do título) recortado
    nas letras; a animação só desliza esse gradiente. Os tópicos das semanas ficam de fora.
    Nos cartões, cada um começa um pouco depois do anterior, então a luz corre pela grade
@@ -978,7 +978,7 @@
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: brilho-titulo 8s ease-in-out infinite;
+  animation: brilho-titulo 4.5s ease-in-out infinite;
   animation-delay: var(--atraso-brilho, 0s);
 }
 
@@ -991,12 +991,13 @@
   -webkit-text-fill-color: var(--titulo);
 }
 
+/* 4,5 s por ciclo: a faixa leva ~3 s para atravessar e descansa ~1,5 s. */
 @keyframes brilho-titulo {
   0%,
-  60% {
+  15% {
     background-position: 100% 0;
   }
-  90%,
+  82%,
   100% {
     background-position: 0 0;
   }
