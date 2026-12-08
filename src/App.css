@@ -68,27 +68,31 @@
   pointer-events: none;
 }
 
-/* Tema escuro: textura de lousa preta com vinheta, numa subcamada da mesma camada fixa,
-   que aparece por opacidade. Versão em pé (1440 × 2560) no celular e 4K paisagem no desktop. */
+/* Tema escuro: preto profundo com grade de engenharia (blueprint) e grão fino, numa subcamada
+   da mesma camada fixa, que aparece por opacidade. Tudo é gerado por CSS/SVG, sem foto:
+   fica nítido em qualquer resolução (inclusive 4K) e pesa menos de 1 KB.
+   Camadas, de cima para baixo: grão, vinheta, grade maior (120 px), grade menor (24 px), base. */
 .fundo-inverno::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: #121212 url('/images/dark-background.webp') center / cover no-repeat;
+  background-color: #030405;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 85% 75% at 50% 40%, transparent 35%, rgb(0 0 0 / 0.6) 100%),
+    linear-gradient(rgb(138 180 248 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(138 180 248 / 0.07) 1px, transparent 1px),
+    linear-gradient(rgb(138 180 248 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(138 180 248 / 0.035) 1px, transparent 1px),
+    radial-gradient(ellipse 110% 90% at 50% 30%, #0d1015 0%, #06070a 55%, #020203 100%);
+  background-size: 256px 256px, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px, 100% 100%;
+  background-position: 0 0, center, center, center, center, center, center;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 :root[data-tema='escuro'] .fundo-inverno::before {
   opacity: 1;
-}
-
-/* Desktop (telas largas na horizontal): textura em 4K paisagem (3840 × 2560).
-   Celular e tablet em pé usam a versão vertical. */
-@media (min-width: 1024px) and (orientation: landscape) {
-  .fundo-inverno::before {
-    background-image: url('/images/dark-background-desktop.webp');
-  }
 }
 
 /* Dark Space: estrelas que cintilam (sem neve) e uma estrela cadente ocasional. */
