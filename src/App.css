@@ -952,3 +952,145 @@
     transform-origin: left center;
   }
 }
+
+/* ───────────── Brilho nos títulos ───────────── */
+
+/* Uma faixa de luz atravessa os títulos devagar, da esquerda para a direita, e some.
+   O texto é preenchido por um gradiente (cor do título → acento → cor do título) recortado
+   nas letras; a animação só desliza esse gradiente. Os tópicos das semanas ficam de fora.
+   Nos cartões, cada um começa um pouco depois do anterior, então a luz corre pela grade
+   como uma onda. Com "reduzir movimento", o título fica parado na cor normal. */
+.titulo-app,
+.titulo-secao,
+.card-mes-titulo,
+.card-semana-titulo {
+  background-image: linear-gradient(
+    110deg,
+    var(--titulo) 0%,
+    var(--titulo) 42%,
+    var(--cobalto) 50%,
+    var(--titulo) 58%,
+    var(--titulo) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: brilho-titulo 8s ease-in-out infinite;
+  animation-delay: var(--atraso-brilho, 0s);
+}
+
+/* Texto selecionado continua legível. */
+.titulo-app::selection,
+.titulo-app *::selection,
+.titulo-secao::selection,
+.card-mes-titulo::selection,
+.card-semana-titulo::selection {
+  -webkit-text-fill-color: var(--titulo);
+}
+
+@keyframes brilho-titulo {
+  0%,
+  60% {
+    background-position: 100% 0;
+  }
+  90%,
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.lista-meses > li:nth-child(2) {
+  --atraso-brilho: 0.18s;
+}
+
+.lista-meses > li:nth-child(3) {
+  --atraso-brilho: 0.36s;
+}
+
+.lista-meses > li:nth-child(4) {
+  --atraso-brilho: 0.54s;
+}
+
+.lista-meses > li:nth-child(5) {
+  --atraso-brilho: 0.72s;
+}
+
+.lista-meses > li:nth-child(6) {
+  --atraso-brilho: 0.90s;
+}
+
+.lista-meses > li:nth-child(7) {
+  --atraso-brilho: 1.08s;
+}
+
+.lista-meses > li:nth-child(8) {
+  --atraso-brilho: 1.26s;
+}
+
+.lista-meses > li:nth-child(9) {
+  --atraso-brilho: 1.44s;
+}
+
+.lista-meses > li:nth-child(10) {
+  --atraso-brilho: 1.62s;
+}
+
+.lista-meses > li:nth-child(11) {
+  --atraso-brilho: 1.80s;
+}
+
+.lista-meses > li:nth-child(12) {
+  --atraso-brilho: 1.98s;
+}
+
+.lista-meses > li:nth-child(13) {
+  --atraso-brilho: 2.16s;
+}
+
+.lista-meses > li:nth-child(14) {
+  --atraso-brilho: 2.34s;
+}
+
+.lista-meses > li:nth-child(15) {
+  --atraso-brilho: 2.52s;
+}
+
+.lista-semanas > li:nth-child(2),
+.lista-projetos > li:nth-child(2) {
+  --atraso-brilho: 0.25s;
+}
+
+.lista-semanas > li:nth-child(3),
+.lista-projetos > li:nth-child(3) {
+  --atraso-brilho: 0.50s;
+}
+
+.lista-semanas > li:nth-child(4),
+.lista-projetos > li:nth-child(4) {
+  --atraso-brilho: 0.75s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titulo-app,
+  .titulo-secao,
+  .card-mes-titulo,
+  .card-semana-titulo {
+    animation: none;
+  }
+}
+
+/* Alto contraste do sistema: texto sólido, sem gradiente. */
+@media (forced-colors: active) {
+  .titulo-app,
+  .titulo-secao,
+  .card-mes-titulo,
+  .card-semana-titulo {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+    animation: none;
+  }
+}
