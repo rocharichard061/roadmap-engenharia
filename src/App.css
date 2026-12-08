@@ -699,6 +699,148 @@
   border-color: var(--cobalto);
 }
 
+/* ───────────── Projetos de portfólio ───────────── */
+
+/* Cartão da tela inicial: linha própria, largura inteira, fora do progresso. */
+.item-projetos {
+  grid-column: 1 / -1;
+}
+
+.sem-quebra {
+  white-space: nowrap;
+}
+
+.card-subtitulo {
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--texto-2);
+}
+
+.lista-projetos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.lista-projetos > li {
+  display: flex;
+}
+
+.card-projeto {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.card-projeto .card-mes-rodape {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .lista-projetos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Chips da stack: ícone colorido + nome; quebram linha no celular. */
+.stack-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 11px 5px 8px;
+  border: 1px solid var(--gelo);
+  border-radius: 999px;
+  background: var(--superficie-suave);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--titulo);
+}
+
+.icone-tecnologia {
+  display: block;
+  flex: none;
+}
+
+.icone-tecnologia--linear {
+  color: var(--cobalto);
+}
+
+/* Logos escuros (AWS, Kafka, Helm) ganham uma base clara no Dark Space para não sumirem. */
+:root[data-tema='escuro'] .icone-tecnologia[data-escuro] {
+  border-radius: 3px;
+  background: #f5f7fa;
+  box-shadow: 0 0 0 2px #f5f7fa;
+}
+
+:root[data-tema='escuro'] .card-mes-icone .icone-tecnologia[data-escuro] {
+  box-shadow: 0 0 0 4px #f5f7fa;
+}
+
+.pratica-lista {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+  padding-left: 20px;
+  list-style: disc;
+  font-size: 16px;
+  font-weight: 450;
+  line-height: 1.5;
+  color: var(--texto-leitura);
+}
+
+.pratica-lista > li::marker {
+  color: var(--cobalto);
+}
+
+.pratica-lista--meses {
+  padding-left: 0;
+  list-style: none;
+}
+
+.pratica-lista--meses a {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 10px;
+  min-height: 32px;
+  padding: 4px 0;
+  color: var(--titulo);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--gelo);
+  text-underline-offset: 3px;
+}
+
+.pratica-lista--meses .rotulo-mono {
+  white-space: nowrap;
+}
+
+.pratica-lista--meses a:hover {
+  text-decoration-color: var(--cobalto);
+}
+
+.pratica-lista--meses a:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+:root[data-tema='escuro'] .tela-projeto .superficie {
+  background: var(--vidro-leitura);
+}
+
 /* ───────────── Aviso de armazenamento ───────────── */
 
 .aviso-armazenamento {
@@ -787,6 +929,15 @@
 
   .principal--inicio .card-mes-contagem {
     font-size: clamp(12.5px, 0.8vw, 15px);
+  }
+
+  /* Projetos: faixa larga abaixo das duas linhas de meses, com a altura do conteúdo. */
+  .principal--inicio .lista-meses > .item-projetos {
+    min-height: 0;
+  }
+
+  .principal--inicio .card-projetos .card-subtitulo {
+    font-size: clamp(14px, 0.85vw, 16px);
   }
 }
 

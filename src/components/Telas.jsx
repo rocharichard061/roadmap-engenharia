@@ -1,8 +1,10 @@
 import pinheiro from '../assets/decoracao/pinheiro-nevado.webp'
 import IconeMes from './IconeMes.jsx'
+import IconeTecnologia from './IconeTecnologia.jsx'
 import BarraProgresso from './BarraProgresso.jsx'
 import { MESES, TOPICOS, obterMes, progresso, topicosDoMes } from '../data/roadmap.js'
-import { linkInicio, linkMes, linkSemana } from '../lib/rotas.js'
+import { linkInicio, linkMes, linkSemana, linkProjetos, linkProjeto } from '../lib/rotas.js'
+import { PROJETOS, obterProjeto } from '../data/projetos.js'
 import { gsap, DURACAO, prefereMenosMovimento } from '../lib/movimento.js'
 
 function Check({ tamanho = 14 }) {
@@ -87,7 +89,7 @@ export function TelaInicio({ concluidos, disponivel, tema, onAlternarTema }) {
         </div>
       </header>
 
-      <nav aria-label="Meses da trilha">
+      <nav aria-label="Meses e projetos da trilha">
         <ol className="lista-meses">
           {MESES.map((mes) => {
             const p = progresso(topicosDoMes(mes), concluidos)
@@ -119,6 +121,20 @@ export function TelaInicio({ concluidos, disponivel, tema, onAlternarTema }) {
               </li>
             )
           })}
+          {/* Portfólio: linha própria, largura inteira; não entra no progresso dos 168 tópicos. */}
+          <li className="item-projetos">
+            <a className="card card-mes card-projetos" href={linkProjetos()} data-projetos>
+              <span className="rotulo-mono">PORTFÓLIO</span>
+              <h2 className="card-mes-titulo">Projetos</h2>
+              <p className="card-subtitulo">{PROJETOS.length} projetos para construir durante o roadmap</p>
+              <span className="card-mes-rodape">
+                <span className="card-mes-icone">
+                  <IconeMes nome="projetos" />
+                </span>
+              </span>
+              <span className="dobra" aria-hidden="true" />
+            </a>
+          </li>
         </ol>
       </nav>
 
@@ -299,6 +315,166 @@ export function TelaSemana({ mesNumero, semanaNumero, concluidos, disponivel, on
       </div>
 
       <AvisoArmazenamento disponivel={disponivel} />
+    </div>
+  )
+}
+
+// ───────────────────────────── Projetos ─────────────────────────────
+
+/** Lista dos 4 projetos de portfólio (mesmo layout da tela de um mês). */
+export function TelaProjetos() {
+  return (
+    <div className="tela tela-projetos">
+      <Voltar href={linkInicio()}>Todos os meses</Voltar>
+      <header className="cabecalho-secao zona-texto">
+        <p className="rotulo-mono">PORTFÓLIO</p>
+        <h1 className="titulo-secao" id="titulo-tela" tabIndex={-1}>
+          Projetos
+        </h1>
+        <p className="progresso-texto">
+          {PROJETOS.length} projetos para construir durante o roadmap, cada um praticando um trecho dos meses.
+        </p>
+      </header>
+
+      <nav aria-label="Projetos de portfólio">
+        <ol className="lista-projetos">
+          {PROJETOS.map((p) => (
+            <li key={p.id}>
+              <a className="card card-mes card-projeto" href={linkProjeto(p.id)} data-projeto={p.id}>
+                <span className="rotulo-mono">PROJETO {p.numero}</span>
+                <h2 className="card-mes-titulo">{p.titulo}</h2>
+                <p className="card-subtitulo">{p.mesesTexto}</p>
+                <span className="card-mes-rodape">
+                  <span className="card-mes-icone">
+                    <IconeTecnologia nome={p.icone} tamanho={32} />
+                  </span>
+                </span>
+                <span className="dobra" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  )
+}
+
+function ListaPratica({ itens }) {
+  return (
+    <ul className="pratica-lista">
+      {itens.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+/** Página de um projeto, no estilo de um README (mesmo layout da tela de semana). */
+export function TelaProjeto({ id }) {
+  const projeto = obterProjeto(id)
+  const anterior = obterProjeto(projeto.id - 1)
+  const proximo = obterProjeto(projeto.id + 1)
+  const meses = MESES.filter((m) => {
+    const n = Number(m.numero)
+    return n >= projeto.meses[0] && n <= projeto.meses[1]
+  })
+
+  return (
+    <div className="tela tela-projeto">
+      <Voltar href={linkProjetos()}>Projetos</Voltar>
+      <header className="cabecalho-secao zona-texto">
+        <p className="rotulo-mono">Projetos / Projeto {projeto.numero}</p>
+        <h1 className="titulo-secao" id="titulo-tela" tabIndex={-1}>
+          {projeto.titulo}
+        </h1>
+        <p className="progresso-texto">
+          {projeto.nicho} · <span className="sem-quebra">{projeto.mesesTexto}</span>
+        </p>
+      </header>
+
+      <div className="pratica superficie">
+        <section aria-labelledby="stack-titulo">
+          <h2 id="stack-titulo" className="pratica-titulo">
+            Stack
+          </h2>
+          <ul className="stack-lista">
+            {projeto.stack.map((t) => (
+              <li key={t.nome} className="stack-chip">
+                <IconeTecnologia nome={t.icone} tamanho={18} />
+                <span>{t.nome}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="dor-titulo">
+          <h2 id="dor-titulo" className="pratica-titulo">
+            A dor
+          </h2>
+          <p className="pratica-texto">{projeto.dor}</p>
+        </section>
+        <section aria-labelledby="solucao-titulo">
+          <h2 id="solucao-titulo" className="pratica-titulo">
+            A solução
+          </h2>
+          <p className="pratica-texto">{projeto.solucao}</p>
+        </section>
+        <section aria-labelledby="funcionalidades-titulo">
+          <h2 id="funcionalidades-titulo" className="pratica-titulo">
+            Funcionalidades
+          </h2>
+          <ListaPratica itens={projeto.funcionalidades} />
+        </section>
+        <section aria-labelledby="desafios-titulo">
+          <h2 id="desafios-titulo" className="pratica-titulo">
+            Desafios técnicos
+          </h2>
+          <ListaPratica itens={projeto.desafios} />
+        </section>
+        <section aria-labelledby="meses-titulo">
+          <h2 id="meses-titulo" className="pratica-titulo">
+            Meses do roadmap
+          </h2>
+          <ul className="pratica-lista pratica-lista--meses">
+            {meses.map((m) => (
+              <li key={m.id}>
+                <a href={linkMes(m.numero)}>
+                  <span className="rotulo-mono">MÊS {m.numero}</span>
+                  <span>{m.titulo}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="entregaveis-titulo">
+          <h2 id="entregaveis-titulo" className="pratica-titulo">
+            Entregáveis
+          </h2>
+          <ListaPratica itens={projeto.entregaveis} />
+        </section>
+      </div>
+
+      <nav className="navegacao-semanas" aria-label="Navegar entre projetos">
+        {anterior && (
+          <a
+            className="botao-navegacao"
+            href={linkProjeto(anterior.id)}
+            aria-label={`Projeto anterior — Projeto ${anterior.numero}: ${anterior.titulo}`}
+          >
+            <Seta direcao="esquerda" />
+            Projeto anterior
+          </a>
+        )}
+        {proximo && (
+          <a
+            className="botao-navegacao botao-navegacao--proxima"
+            href={linkProjeto(proximo.id)}
+            aria-label={`Próximo projeto — Projeto ${proximo.numero}: ${proximo.titulo}`}
+          >
+            Próximo projeto
+            <Seta direcao="direita" />
+          </a>
+        )}
+      </nav>
     </div>
   )
 }

@@ -15,7 +15,7 @@ npm run preview  # serve o build localmente
 ```
 
 Na Vercel, o projeto é detectado como Vite (build `npm run build`, saída `dist`). As rotas usam hash
-(`#/mes/02/semana/03`), então link direto, atualização e botão voltar funcionam sem rewrites.
+(`#/mes/02/semana/03`, `#/projetos/2`), então link direto, atualização e botão voltar funcionam sem rewrites.
 
 ## Onde editar o conteúdo
 
@@ -26,6 +26,17 @@ Cada mês tem um `id` fixo (`m07`), independente da posição em que aparece; se
 (`m07-s02`, `m07-s02-t1`). Por isso dá para reordenar ou intercalar meses sem perder marcações. Não troque o `id`
 de um mês nem reordene semanas e tópicos dentro dele. Os meses `m11`–`m14` foram adicionados depois e intercalados
 na ordem de estudo, então o número exibido nem sempre coincide com o id.
+
+## Projetos de portfólio
+
+Quatro projetos para construir durante o roadmap ficam em [`src/data/projetos.js`](src/data/projetos.js): título,
+nicho, intervalo de meses, ícone principal, stack (pares `[ícone, nome]`, com as chaves de
+`src/components/IconeTecnologia.jsx`), a dor, a solução, funcionalidades, desafios técnicos e entregáveis.
+
+- Cartão "Projetos" na tela inicial, numa linha própria abaixo do Mês 14, ocupando a largura inteira.
+- `#/projetos` lista os projetos; `#/projetos/1`…`4` mostra cada um no estilo de um README, com chips da stack,
+  links para os meses do roadmap e "Projeto anterior"/"Próximo projeto".
+- Não têm checkboxes e não entram nos 168 tópicos, na barra de progresso nem no `localStorage`.
 
 ## Progresso
 
@@ -57,6 +68,7 @@ na ordem de estudo, então o número exibido nem sempre coincide com o id.
 ```
 src/
   data/roadmap.js       currículo (14 meses × 4 semanas × 3 tópicos)
+  data/projetos.js      projetos de portfólio (fora do progresso)
   lib/                  rotas, progresso (localStorage) e configuração do GSAP
   components/           telas, neve, ramo, ícones e barra de progresso
   assets/icones/        SVGs de marca

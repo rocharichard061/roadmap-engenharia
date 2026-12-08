@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import './App.css'
 import Neve from './components/Neve.jsx'
-import { TelaInicio, TelaMes, TelaSemana } from './components/Telas.jsx'
+import { TelaInicio, TelaMes, TelaSemana, TelaProjetos, TelaProjeto } from './components/Telas.jsx'
 import { lerRota } from './lib/rotas.js'
 import { carregarProgresso, salvarProgresso } from './lib/progresso.js'
 import { gsap, DURACAO, prefereMenosMovimento, atualizarScroll } from './lib/movimento.js'
@@ -68,8 +68,16 @@ export default function App() {
     const titulo = principal.current.querySelector('#titulo-tela')
     if (voltando) {
       window.scrollTo(0, rolagens.current[rota.chave] ?? 0)
-      // Foco no cartão de onde você saiu: o mês na lista, a semana no mês.
-      const seletor = rota.tela === 'inicio' ? `[data-mes="${anterior.mes}"]` : `[data-semana="${anterior.semana}"]`
+      // Foco no cartão de onde você saiu: o mês (ou Projetos) na lista, a semana no mês,
+      // o projeto na lista de projetos.
+      const seletor =
+        rota.tela === 'inicio'
+          ? anterior.tela === 'projetos'
+            ? '[data-projetos]'
+            : `[data-mes="${anterior.mes}"]`
+          : rota.tela === 'projetos'
+            ? `[data-projeto="${anterior.projeto}"]`
+            : `[data-semana="${anterior.semana}"]`
       const origem = principal.current.querySelector(seletor)
       if (origem) {
         origem.focus({ preventScroll: true })
@@ -131,6 +139,8 @@ export default function App() {
           <TelaInicio concluidos={concluidos} disponivel={armazenamentoOk} tema={tema} onAlternarTema={alternarTema} />
         )}
         {rota.tela === 'mes' && <TelaMes key={rota.chave} mesNumero={rota.mes} concluidos={concluidos} />}
+        {rota.tela === 'projetos' && <TelaProjetos />}
+        {rota.tela === 'projeto' && <TelaProjeto key={rota.chave} id={rota.projeto} />}
         {rota.tela === 'semana' && (
           <TelaSemana
             key={rota.chave}

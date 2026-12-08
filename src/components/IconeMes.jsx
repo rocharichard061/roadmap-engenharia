@@ -23,6 +23,13 @@ const MARCAS = {
 }
 
 const CONCEITOS = {
+  // Pasta com código: projetos de portfólio.
+  projetos: (
+    <>
+      <path d="M4 9a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path d="m13.5 15.5-3 3 3 3M18.5 15.5l3 3-3 3" />
+    </>
+  ),
   // Tarefas em paralelo: concorrência.
   threads: (
     <>
