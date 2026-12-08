@@ -33,8 +33,8 @@
 .floco-ponto {
   display: block;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 3px rgb(52 104 156 / 0.35);
+  background: #c3d4f1; /* azul-gelo: branco puro sumiria no papel claro */
+  box-shadow: 0 0 3px rgb(40 83 199 / 0.25);
 }
 
 /* Camada do fundo: borda suave, como se estivesse fora de foco. */
@@ -46,25 +46,29 @@
 .floco-cristal {
   display: block;
   fill: none;
-  stroke: #ffffff;
+  stroke: #a9c0ea;
   stroke-width: 1.2;
   stroke-linecap: round;
   transform-origin: 50% 50%;
   filter: drop-shadow(0 0 1px rgb(52 104 156 / 0.5));
 }
 
-/* Fundo oficial: aquarela azul, fixa atrás de tudo (não rola nem faz parallax).
-   position: fixed + inset: 0 + cover faz a imagem preencher a tela inteira em qualquer
-   ponto da rolagem e em qualquer tela, cortando as bordas em vez de deixar faixas vazias. */
+/* Fundo do tema claro: caderno quadriculado, fixo atrás de tudo (não rola nem faz parallax).
+   position: fixed + inset: 0 faz o papel preencher a tela inteira em qualquer rolagem. */
 .fundo-inverno {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background-color: var(--neve); /* mesma cor do papel, enquanto a imagem carrega */
-  background-image: url('/images/winter-background.webp');
-  background-size: cover;
+  background-color: var(--neve);
+  /* Grade do caderno: linhas finas a cada 24 px e mais marcadas a cada 120 px, centralizadas,
+     como a grade do tema escuro. Gerada em CSS: nítida em qualquer resolução. */
+  background-image:
+    linear-gradient(rgb(40 83 199 / 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(40 83 199 / 0.13) 1px, transparent 1px),
+    linear-gradient(rgb(40 83 199 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(40 83 199 / 0.055) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   background-position: center;
-  background-repeat: no-repeat;
   pointer-events: none;
 }
 

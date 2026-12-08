@@ -1,10 +1,10 @@
-// Tema visual: "escuro" (padrão, Dark Space com céu estrelado) ou "claro" (aquarela azul com neve).
+// Tema visual: "escuro" (padrão, preto com grade de engenharia) ou "claro" (caderno quadriculado com neve).
 // O index.html aplica o tema salvo no <html data-tema> antes do React renderizar,
 // para não piscar o tema errado; aqui ficam a leitura, a gravação e a aplicação na troca.
 
 export const CHAVE_TEMA = 'software-engineer-roadmap:tema'
 export const TEMAS = ['claro', 'escuro']
-const COR_BARRA = { claro: '#b2e3f7', escuro: '#050608' }
+const COR_BARRA = { claro: '#fbfcfe', escuro: '#050608' }
 
 export function lerTema() {
   const noDocumento = document.documentElement.dataset.tema

@@ -1,7 +1,7 @@
 /* Tokens — caderno de engenharia na neve */
 
 :root {
-  --neve: #b2e3f7; /* fundo: cor média da aquarela (public/images/winter-background.webp) */
+  --neve: #fbfcfe; /* fundo: papel branco do caderno quadriculado */
   --superficie: #ffffff;
   --texto: #111111;
   --titulo: #111111; /* títulos (peso 700–800) */
@@ -19,11 +19,11 @@
 
   /* Papéis derivados */
   --sobre-fundo: var(--texto); /* texto direto sobre o fundo */
-  --sobre-fundo-2: #24323f; /* secundário sobre a aquarela: ≥ 5:1 até na mancha mais escura */
-  --acento-fundo: #163282; /* links e rótulos sobre a aquarela (cobalto escurecido, ≥ 4,6:1) */
-  --pinho-fundo: #133a29; /* percentual sobre a aquarela (≥ 5:1) */
+  --sobre-fundo-2: #24323f; /* secundário sobre o papel quadriculado (≥ 5:1) */
+  --acento-fundo: #163282; /* links e rótulos sobre o papel (cobalto escurecido, ≥ 4,6:1) */
+  --pinho-fundo: #133a29; /* percentual sobre o papel (≥ 5:1) */
   --foco: var(--cobalto); /* anel de foco desenhado sobre o fundo */
-  --trilho-fundo: rgb(255 255 255 / 0.72);
+  --trilho-fundo: rgb(40 83 199 / 0.12); /* trilho das barras sobre o papel branco */
   --filete: rgb(197 213 228 / 0.32);
   --borda-hover: #9fb8d1;
   --pressionado: #f2f6fa;
