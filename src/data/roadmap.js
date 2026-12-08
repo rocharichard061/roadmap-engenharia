@@ -37,9 +37,9 @@ const MESES_BRUTOS = [
       ),
       semana(
         'Interfaces e boas práticas de POO',
-        ['Interfaces e métodos default', 'Composição versus herança', 'equals, hashCode, toString e princípios SOLID'],
-        'Defina a interface Notificador com implementações por e-mail e SMS e um serviço que recebe o notificador pelo construtor.',
-        'Trocar o tipo de notificação não exige alterar o serviço, e dois objetos iguais são equals e têm o mesmo hashCode.',
+        ['Interfaces e métodos default', 'Composição versus herança e princípios SOLID', 'Design patterns: Strategy, Factory, Builder e Observer'],
+        'Defina a interface Notificador com implementações por e-mail e SMS, escolhidas por uma Factory e injetadas pelo construtor de um serviço.',
+        'Trocar o tipo de notificação não exige alterar o serviço, e você explica qual padrão resolve cada parte do desenho.',
       ),
     ],
   },
@@ -56,9 +56,9 @@ const MESES_BRUTOS = [
       ),
       semana(
         'Collections',
-        ['List, ArrayList e LinkedList', 'Set, HashSet e TreeSet', 'Map, HashMap e TreeMap'],
-        'Conte a frequência de cada palavra de um texto e liste as palavras únicas em ordem alfabética.',
-        'A contagem usa Map, as palavras únicas usam TreeSet, e você justifica a escolha de cada coleção.',
+        ['List, ArrayList e LinkedList', 'Set, HashSet, TreeSet e o contrato equals/hashCode', 'Map, HashMap e TreeMap'],
+        'Conte a frequência de cada palavra de um texto, liste as palavras únicas em ordem alfabética e guarde objetos próprios em um HashSet.',
+        'A contagem usa Map, as palavras únicas usam TreeSet, e objetos iguais não se repetem no HashSet porque equals e hashCode estão corretos.',
       ),
       semana(
         'Estruturas de dados e Big O',
@@ -80,10 +80,10 @@ const MESES_BRUTOS = [
     icone: 'spring',
     semanas: [
       semana(
-        'Ferramentas do dia a dia',
-        ['Git e GitHub: commits, branches e pull requests', 'Maven: dependências e ciclo de build', 'JUnit 5 e testes unitários'],
-        'Crie um projeto Maven no GitHub com uma classe utilitária e testes JUnit, entregue por pull request.',
-        'mvn test passa, o histórico tem commits com mensagens claras e o PR foi mesclado a partir de uma branch.',
+        'Terminal, Git e Maven',
+        ['Terminal Linux: comandos, permissões, processos e SSH', 'Git e GitHub: commits, branches e pull requests', 'Maven e JUnit 5: build e primeiros testes'],
+        'Pelo terminal, crie um projeto Maven com uma classe utilitária e testes JUnit e entregue-o no GitHub por pull request.',
+        'mvn test passa no terminal, o histórico tem commits com mensagens claras e o PR foi mesclado a partir de uma branch.',
       ),
       semana(
         'Spring Boot e injeção de dependência',
@@ -93,7 +93,7 @@ const MESES_BRUTOS = [
       ),
       semana(
         'APIs REST',
-        ['HTTP: métodos, status e cabeçalhos', 'Controllers, @PathVariable, @RequestParam e @RequestBody', 'DTOs e serialização JSON'],
+        ['Redes para a web: DNS, TCP, TLS e HTTP', 'Controllers, @PathVariable, @RequestParam e @RequestBody', 'DTOs e serialização JSON'],
         'Construa uma API de tarefas com endpoints para criar, listar, buscar, atualizar e remover.',
         'Cada endpoint devolve o status HTTP correto (200, 201, 204 e 404), conferido com curl ou Postman.',
       ),
@@ -112,9 +112,9 @@ const MESES_BRUTOS = [
     semanas: [
       semana(
         'Modelagem relacional',
-        ['Entidades, relacionamentos e normalização', 'Chaves e constraints', 'DDL e migrations com Flyway'],
-        'Modele o banco de uma biblioteca com livros, autores, leitores e empréstimos.',
-        'O modelo está normalizado até a 3FN, e as migrations do Flyway recriam o esquema do zero.',
+        ['Entidades, relacionamentos e normalização', 'Chaves, constraints e migrations com Flyway', 'Docker básico: subir o PostgreSQL com Docker Compose'],
+        'Modele o banco de uma biblioteca com livros, autores, leitores e empréstimos, rodando o PostgreSQL em um container.',
+        'O modelo está normalizado até a 3FN, docker compose up sobe o banco, e as migrations do Flyway recriam o esquema do zero.',
       ),
       semana(
         'SQL',
@@ -174,7 +174,7 @@ const MESES_BRUTOS = [
     semanas: [
       semana(
         'Docker',
-        ['Imagens, containers, volumes e redes', 'Dockerfile e multi-stage', 'Docker Compose'],
+        ['Imagens, camadas, volumes e redes', 'Dockerfile multi-stage para apps Java', 'Compose com app, banco e cache'],
         'Containerize a API de tarefas com um Dockerfile multi-stage e suba a API e o PostgreSQL com Compose.',
         'docker compose up sobe tudo do zero, e os dados continuam lá depois de reiniciar os containers.',
       ),
@@ -247,10 +247,10 @@ const MESES_BRUTOS = [
         'O desenho define onde entram cache, réplicas e balanceador, e estima a taxa de acerto do cache.',
       ),
       semana(
-        'Mensageria',
-        ['Filas e pub/sub com RabbitMQ e Kafka', 'Retentativas e idempotência', 'Padrão Outbox e sagas'],
-        'Projete o envio assíncrono de e-mails de confirmação de cadastro.',
-        'O desenho garante que nenhum e-mail se perde e que nenhum usuário recebe a mesma mensagem duas vezes.',
+        'LLMs via API no Java',
+        ['Tokens, contexto, temperatura e custo', 'Spring AI: prompts e saídas estruturadas', 'Cache de respostas, retry e fallback entre modelos'],
+        'Crie um endpoint Spring que classifica textos livres em categorias usando uma API de LLM.',
+        'A resposta vem em JSON validado, falhas do provedor caem em retry ou em outro modelo, e o custo por chamada aparece no log.',
       ),
       semana(
         'Arquitetura de software',
@@ -341,7 +341,7 @@ const MESES_BRUTOS = [
       ),
       semana(
         'Operação no cluster',
-        ['Requests, limits e autoscaling (HPA)', 'Rolling update e rollback', 'Empacotamento com Helm'],
+        ['Requests, limits e autoscaling com HPA e KEDA', 'Rolling update e rollback', 'Empacotamento com Helm'],
         'Empacote a API em um chart Helm e faça uma atualização sem indisponibilidade.',
         'O HPA aumenta as réplicas sob carga, e um comando de rollback volta à versão anterior.',
       ),
@@ -371,9 +371,9 @@ const MESES_BRUTOS = [
         'Você reporta precisão, recall e F1 no conjunto de teste e explica qual métrica importa mais nesse caso.',
       ),
       semana(
-        'LLMs e APIs',
-        ['Tokens, contexto e temperatura', 'Engenharia de prompt', 'Saídas estruturadas e tool calling'],
-        'Use uma API de LLM para extrair nome, data e valor de textos livres.',
+        'Python assíncrono e FastAPI',
+        ['async/await e asyncio', 'FastAPI: rotas, Pydantic e injeção de dependência', 'Clientes de LLM em Python e tool calling'],
+        'Crie uma API FastAPI assíncrona que usa um LLM para extrair nome, data e valor de textos livres.',
         'A saída é validada por um esquema Pydantic, e respostas inválidas recebem um número limitado de novas tentativas.',
       ),
       semana(
@@ -409,8 +409,8 @@ const MESES_BRUTOS = [
       ),
       semana(
         'MCP e produção',
-        ['Model Context Protocol', 'Observabilidade de LLM', 'Serviços de IA com FastAPI'],
-        'Exponha uma ferramenta por um servidor MCP e publique um serviço de IA com FastAPI.',
+        ['Model Context Protocol', 'Observabilidade de LLM', 'Deploy de serviços de IA: containers, filas e custo'],
+        'Exponha uma ferramenta por um servidor MCP e publique um serviço de IA em container.',
         'Um cliente MCP chama a ferramenta com sucesso, e cada chamada do serviço gera um trace com tempo e custo.',
       ),
     ],
@@ -433,10 +433,10 @@ const MESES_BRUTOS = [
         'A gravação cobre requisitos, estimativas, componentes e pelo menos dois trade-offs dentro do tempo.',
       ),
       semana(
-        'Projeto de portfólio',
-        ['Escopo de um projeto com Spring, banco, Docker e nuvem', 'README, diagrama de arquitetura e demonstração', 'Testes, CI e deploy público'],
-        'Publique no GitHub um projeto completo com link de demonstração.',
-        'Uma pessoa de fora roda o projeto pelo README e entende a arquitetura pelo diagrama.',
+        'Apresentar os 4 projetos',
+        ['README com problema, arquitetura e decisões', 'Demo em vídeo e deploy público', 'Como apresentar um projeto na entrevista'],
+        'Revise os 4 projetos de portfólio: README, diagrama, demo e link público em cada um.',
+        'Uma pessoa de fora roda cada projeto pelo README, e você apresenta qualquer um deles em 5 minutos.',
       ),
       semana(
         'Processo seletivo',

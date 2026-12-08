@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import './App.css'
 import Neve from './components/Neve.jsx'
+import BotaoProjetos from './components/BotaoProjetos.jsx'
 import { TelaInicio, TelaMes, TelaSemana, TelaProjetos, TelaProjeto } from './components/Telas.jsx'
 import { lerRota } from './lib/rotas.js'
 import { carregarProgresso, salvarProgresso } from './lib/progresso.js'
@@ -152,6 +153,7 @@ export default function App() {
           />
         )}
       </main>
+      {rota.tela !== 'projetos' && rota.tela !== 'projeto' && <BotaoProjetos />}
     </>
   )
 }

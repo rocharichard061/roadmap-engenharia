@@ -1104,3 +1104,91 @@
     animation: none;
   }
 }
+
+/* ───────────── Botão flutuante de Projetos ───────────── */
+
+/* Fixo no canto inferior esquerdo (respeita o notch e a barra do sistema). Não aparece nas
+   telas de Projetos. Cartão preto nos dois temas, como o ícone do app. */
+.botao-projetos {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 74px;
+  height: 74px;
+  border: 1.5px solid rgb(255 255 255 / 0.32);
+  border-radius: 18px;
+  background: #050608;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.38), 0 1px 3px rgb(0 0 0 / 0.3);
+  touch-action: manipulation;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.botao-projetos-texto {
+  font-family: var(--fonte-titulo);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.botao-projetos-icone {
+  display: block;
+  width: 32px;
+  height: 26px;
+}
+
+@media (hover: hover) {
+  .botao-projetos:hover {
+    border-color: rgb(255 255 255 / 0.6);
+    transform: translateY(-2px);
+  }
+}
+
+.botao-projetos:active {
+  transform: scale(0.96);
+}
+
+.botao-projetos:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* Espaço no fim das telas para o botão não cobrir o último conteúdo. */
+.principal--inicio,
+.principal--mes,
+.principal--semana {
+  padding-bottom: calc(56px + 74px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .botao-projetos {
+    left: 24px;
+    bottom: 24px;
+    width: 88px;
+    height: 88px;
+    gap: 7px;
+    border-radius: 22px;
+  }
+
+  .botao-projetos-texto {
+    font-size: 14.5px;
+  }
+
+  .botao-projetos-icone {
+    width: 38px;
+    height: 31px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao-projetos {
+    transition: none;
+  }
+}

@@ -37,6 +37,7 @@ nicho, intervalo de meses, ícone principal, stack (pares `[ícone, nome]`, com 
 - `#/projetos` lista os projetos; `#/projetos/1`…`4` mostra cada um no estilo de um README, com chips da stack,
   links para os meses do roadmap e "Projeto anterior"/"Próximo projeto".
 - Não têm checkboxes e não entram nos 168 tópicos, na barra de progresso nem no `localStorage`.
+- Botão flutuante "Projetos" (`src/components/BotaoProjetos.jsx`), fixo no canto inferior esquerdo em todas as telas menos as de Projetos; as telas reservam espaço no fim para ele não cobrir o último conteúdo.
 
 ## Progresso
 
@@ -70,6 +71,6 @@ src/
   data/roadmap.js       currículo (14 meses × 4 semanas × 3 tópicos)
   data/projetos.js      projetos de portfólio (fora do progresso)
   lib/                  rotas, progresso (localStorage) e configuração do GSAP
-  components/           telas, neve, ramo, ícones e barra de progresso
+  components/           telas, neve, ramo, ícones, barra de progresso e botão de Projetos
   assets/icones/        SVGs de marca
 ```

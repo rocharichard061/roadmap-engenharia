@@ -96,7 +96,6 @@ const PROJETOS_BRUTOS = [
     stack: [
       ['java', 'Java 21'],
       ['spring', 'Spring Boot'],
-      ['python', 'Python'],
       ['aws', 'AWS S3'],
       ['aws', 'AWS SQS'],
       ['aws', 'Amazon RDS'],
@@ -119,7 +118,7 @@ const PROJETOS_BRUTOS = [
       'Exportação em planilha e webhook',
     ],
     desafios: [
-      'Pipeline S3 → SQS → workers no Kubernetes',
+      'Pipeline S3 → SQS → workers Java no Kubernetes',
       'Saída do LLM em JSON validado por schema',
       'Autoscaling pelo tamanho da fila com KEDA (escala até zero)',
       'Toda a infra em Terraform',
