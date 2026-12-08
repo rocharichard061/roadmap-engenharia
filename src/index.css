@@ -10,7 +10,7 @@
   --texto-leitura: #1f2933; /* textos explicativos */ /* grafite azulado */
   --texto-2: #506477;
   --cobalto: #2853c7; /* interação e foco */
-  --gelo: #cfdde8; /* bordas e divisórias */
+  --gelo: #d3dfee; /* bordas e divisórias (azul-papel) */
   --gelo-suave: #dfe8f1;
   --gelo-claro: #e6eef6;
   --pinho: #256449; /* conclusão e progresso */
@@ -25,7 +25,7 @@
   --foco: var(--cobalto); /* anel de foco desenhado sobre o fundo */
   --trilho-fundo: rgb(40 83 199 / 0.12); /* trilho das barras sobre o papel branco */
   --filete: rgb(197 213 228 / 0.32);
-  --borda-hover: #9fb8d1;
+  --borda-hover: #8fadd8;
   --pressionado: #f2f6fa;
   --dobra-a: #f4f8fc;
   --dobra-b: #d6e3f0;
@@ -42,7 +42,8 @@
 
   --margem: 16px;
   --raio: 16px;
-  --sombra: 0 1px 2px rgb(23 38 56 / 0.06), 0 2px 8px -4px rgb(23 38 56 / 0.08);
+  /* Cartões claros sobre o papel branco: contato curto + sombra azulada difusa, para destacar sem pesar. */
+  --sombra: 0 1px 2px rgb(23 38 56 / 0.06), 0 8px 20px -10px rgb(40 83 199 / 0.22);
 
   color-scheme: light;
   font-family: var(--fonte);

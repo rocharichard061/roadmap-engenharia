@@ -60,14 +60,17 @@
   inset: 0;
   z-index: 0;
   background-color: var(--neve);
+  /* Lavagem azul bem leve no topo e nas bordas, para o papel não ficar chapado. */
   /* Grade do caderno: linhas finas a cada 24 px e mais marcadas a cada 120 px, centralizadas,
      como a grade do tema escuro. Gerada em CSS: nítida em qualquer resolução. */
   background-image:
+    radial-gradient(ellipse 120% 70% at 50% 0%, rgb(40 83 199 / 0.07), transparent 70%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 60%, rgb(40 83 199 / 0.05) 100%),
     linear-gradient(rgb(40 83 199 / 0.13) 1px, transparent 1px),
     linear-gradient(90deg, rgb(40 83 199 / 0.13) 1px, transparent 1px),
     linear-gradient(rgb(40 83 199 / 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgb(40 83 199 / 0.055) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-size: 100% 100%, 100% 100%, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
   background-position: center;
   pointer-events: none;
 }
@@ -1190,5 +1193,21 @@
 @media (prefers-reduced-motion: reduce) {
   .botao-projetos {
     transition: none;
+  }
+}
+
+/* Tema claro: no hover o cartão sobe 1 px e a sombra azul cresce, como papel levantando. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-tema='escuro']) .card {
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  :root:not([data-tema='escuro']) .card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 1px 2px rgb(23 38 56 / 0.06), 0 12px 26px -12px rgb(40 83 199 / 0.32);
+  }
+  :root:not([data-tema='escuro']) .card:active {
+    transform: none;
+    box-shadow: 0 0 0 1px var(--cobalto);
   }
 }
