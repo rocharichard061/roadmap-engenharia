@@ -1211,3 +1211,40 @@
     box-shadow: 0 0 0 1px var(--cobalto);
   }
 }
+
+/* ───────────── Tema claro: cartões em grafite ───────────── */
+
+/* Cartões (meses, semanas e projetos) em grafite sobre o papel quadriculado. As cores internas
+   são redefinidas como tokens no próprio cartão, então título, brilho, rótulos, ícones,
+   contagens e selo seguem a mesma paleta clara do tema escuro, com contraste ≥ 7:1. */
+:root:not([data-tema='escuro']) .card {
+  --titulo: #f5f7fa;
+  --cobalto: #8ab4f8;
+  --texto-2: #b4c1d3;
+  --pinho: #4cc38a;
+  --seta: #8fa3bd;
+  --borda-hover: #56688a;
+  border-color: #2a3242;
+  background: #1c2230;
+  box-shadow: 0 1px 2px rgb(23 38 56 / 0.18), 0 10px 22px -12px rgb(17 24 39 / 0.55);
+}
+
+/* Logos escuros (AWS, Kafka, Helm) ganham a base clara também nos cartões grafite. */
+:root:not([data-tema='escuro']) .card .icone-mes[data-marca='aws'],
+:root:not([data-tema='escuro']) .card .icone-tecnologia[data-escuro] {
+  border-radius: 3px;
+  background: #f5f7fa;
+  box-shadow: 0 0 0 4px #f5f7fa;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-tema='escuro']) .card:hover {
+    background: #222a3a;
+    box-shadow: 0 1px 2px rgb(23 38 56 / 0.18), 0 14px 28px -12px rgb(17 24 39 / 0.6);
+  }
+}
+
+:root:not([data-tema='escuro']) .card:active {
+  border-color: var(--cobalto);
+  box-shadow: 0 0 0 1px var(--cobalto);
+}
