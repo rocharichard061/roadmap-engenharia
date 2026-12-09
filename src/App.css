@@ -1212,49 +1212,33 @@
   }
 }
 
-/* ───────────── Tema claro: cartões em pink ───────────── */
+/* ───────────── Tema claro: cartões em rosa chá ───────────── */
 
-/* Cartões (meses, semanas e projetos) em pink (#d6336c) sobre o papel quadriculado. Todo o texto
-   é branco (contraste 4,6:1, com títulos e rótulos em peso alto); as cores internas são
-   redefinidas como tokens no próprio cartão:
-   --cobalto vira vinho, usado na faixa do brilho dos títulos e no anel de clique;
-   --pinho vira branco (contagens) e o ✓ do selo fica pink. */
+/* Cartões (meses, semanas e projetos) em rosa chá (#f9dce6) sobre o papel quadriculado, com
+   texto escuro: título quase preto (≥ 14:1), rótulos, ícones de linha e seta em vinho (≥ 6:1).
+   Os logos aparecem com as cores originais, sem base. As cores internas são tokens no cartão:
+   --cobalto vira um pink vivo, usado só na faixa do brilho dos títulos e no anel de clique;
+   a faixa passa sobre o texto escuro sem apagar as letras. */
 :root:not([data-tema='escuro']) .card {
-  --titulo: #ffffff;
-  --cobalto: #4a1230;
-  --texto-2: #ffffff;
-  --pinho: #ffffff;
-  --seta: #ffffff;
-  --check-marcado: #d6336c;
-  --borda-hover: #a3204f;
-  border-color: #c42a60;
-  background: #d6336c;
-  box-shadow: 0 1px 2px rgb(122 29 88 / 0.18), 0 10px 22px -12px rgb(163 32 79 / 0.6);
+  --titulo: #2a0d1a;
+  --cobalto: #e0457f;
+  --texto-2: #6b2a45;
+  --seta: #8e2a4f;
+  --borda-hover: #d98aa7;
+  border-color: #eeb5c9;
+  background: #f9dce6;
+  box-shadow: 0 1px 2px rgb(122 29 88 / 0.08), 0 8px 20px -10px rgb(163 32 79 / 0.32);
 }
 
 :root:not([data-tema='escuro']) .card .rotulo-mono,
-:root:not([data-tema='escuro']) .card .card-mes-icone,
-:root:not([data-tema='escuro']) .card .card-semana-contagem {
-  color: #ffffff;
-}
-
-:root:not([data-tema='escuro']) .card .card-mes-contagem,
-:root:not([data-tema='escuro']) .card .card-semana-contagem[data-completa] {
-  font-weight: 700;
-}
-
-/* Logos de marca ganham uma base branca arredondada: nenhuma cor de logo briga com o pink. */
-:root:not([data-tema='escuro']) .card .icone-mes[data-marca],
-:root:not([data-tema='escuro']) .card .icone-tecnologia[data-marca] {
-  border-radius: 6px;
-  background: #ffffff;
-  box-shadow: 0 0 0 4px #ffffff;
+:root:not([data-tema='escuro']) .card .card-mes-icone {
+  color: #8e2a4f;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :root:not([data-tema='escuro']) .card:hover {
-    background: #c92c63;
-    box-shadow: 0 1px 2px rgb(122 29 88 / 0.18), 0 14px 28px -12px rgb(163 32 79 / 0.7);
+    background: #f6d0dd;
+    box-shadow: 0 1px 2px rgb(122 29 88 / 0.08), 0 12px 26px -12px rgb(163 32 79 / 0.42);
   }
 }
 
