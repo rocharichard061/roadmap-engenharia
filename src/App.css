@@ -1212,35 +1212,49 @@
   }
 }
 
-/* ───────────── Tema claro: cartões em grafite ───────────── */
+/* ───────────── Tema claro: cartões em pink ───────────── */
 
-/* Cartões (meses, semanas e projetos) em grafite sobre o papel quadriculado. As cores internas
-   são redefinidas como tokens no próprio cartão, então título, brilho, rótulos, ícones,
-   contagens e selo seguem a mesma paleta clara do tema escuro, com contraste ≥ 7:1. */
+/* Cartões (meses, semanas e projetos) em pink (#d6336c) sobre o papel quadriculado. Todo o texto
+   é branco (contraste 4,6:1, com títulos e rótulos em peso alto); as cores internas são
+   redefinidas como tokens no próprio cartão:
+   --cobalto vira vinho, usado na faixa do brilho dos títulos e no anel de clique;
+   --pinho vira branco (contagens) e o ✓ do selo fica pink. */
 :root:not([data-tema='escuro']) .card {
-  --titulo: #f5f7fa;
-  --cobalto: #8ab4f8;
-  --texto-2: #b4c1d3;
-  --pinho: #4cc38a;
-  --seta: #8fa3bd;
-  --borda-hover: #56688a;
-  border-color: #2a3242;
-  background: #1c2230;
-  box-shadow: 0 1px 2px rgb(23 38 56 / 0.18), 0 10px 22px -12px rgb(17 24 39 / 0.55);
+  --titulo: #ffffff;
+  --cobalto: #4a1230;
+  --texto-2: #ffffff;
+  --pinho: #ffffff;
+  --seta: #ffffff;
+  --check-marcado: #d6336c;
+  --borda-hover: #a3204f;
+  border-color: #c42a60;
+  background: #d6336c;
+  box-shadow: 0 1px 2px rgb(122 29 88 / 0.18), 0 10px 22px -12px rgb(163 32 79 / 0.6);
 }
 
-/* Logos escuros (AWS, Kafka, Helm) ganham a base clara também nos cartões grafite. */
-:root:not([data-tema='escuro']) .card .icone-mes[data-marca='aws'],
-:root:not([data-tema='escuro']) .card .icone-tecnologia[data-escuro] {
-  border-radius: 3px;
-  background: #f5f7fa;
-  box-shadow: 0 0 0 4px #f5f7fa;
+:root:not([data-tema='escuro']) .card .rotulo-mono,
+:root:not([data-tema='escuro']) .card .card-mes-icone,
+:root:not([data-tema='escuro']) .card .card-semana-contagem {
+  color: #ffffff;
+}
+
+:root:not([data-tema='escuro']) .card .card-mes-contagem,
+:root:not([data-tema='escuro']) .card .card-semana-contagem[data-completa] {
+  font-weight: 700;
+}
+
+/* Logos de marca ganham uma base branca arredondada: nenhuma cor de logo briga com o pink. */
+:root:not([data-tema='escuro']) .card .icone-mes[data-marca],
+:root:not([data-tema='escuro']) .card .icone-tecnologia[data-marca] {
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px #ffffff;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   :root:not([data-tema='escuro']) .card:hover {
-    background: #222a3a;
-    box-shadow: 0 1px 2px rgb(23 38 56 / 0.18), 0 14px 28px -12px rgb(17 24 39 / 0.6);
+    background: #c92c63;
+    box-shadow: 0 1px 2px rgb(122 29 88 / 0.18), 0 14px 28px -12px rgb(163 32 79 / 0.7);
   }
 }
 
